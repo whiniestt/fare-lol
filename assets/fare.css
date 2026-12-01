@@ -985,3 +985,49 @@ body{padding-top:0!important}
  .status-next-step .actions{display:flex;flex-wrap:wrap}
 }
 @media(max-width:390px){.status-intro{gap:10px}.status-support{padding:11px 9px;font-size:11px}.status-reading{font-size:11px}.status-reading small{font-size:10px}}
+
+/* Status page v2 — closer to the supplied SynthX reference */
+.status-v2{max-width:1120px;padding:40px 0 70px}
+.status-v2 .status-intro{margin:0 0 24px;align-items:flex-start}
+.status-v2 .status-intro h1{font-size:clamp(30px,4vw,34px);letter-spacing:-.045em;margin:0 0 8px}
+.status-v2 .status-intro p{font-size:14px;max-width:270px}
+.status-v2 .status-overview{background:#151a17;border-color:#292e2a;padding:23px 24px;margin-bottom:22px}
+.status-v2 .status-state{padding:0}
+.status-v2 .status-check{width:28px;height:28px;color:#a9c8b8;border-color:#a9c8b8}
+.status-v2 .status-check.is-down{color:#df8585;border-color:#df8585}
+.status-update-row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:-2px 0 20px;color:#929397;font-size:12px}
+.status-v2 .status-controls button{padding:10px 13px}
+.status-v2 .status-group{background:#111112;border-color:#292a2d;border-radius:12px;padding:22px 23px;margin-bottom:20px}
+.status-v2 .status-group-head{padding-bottom:19px}
+.status-v2 .status-service{padding:21px 0}
+.status-v2 .availability-card{padding-bottom:20px}
+.status-v2 .availability-bars{height:38px;gap:2px;opacity:1;margin:25px 0 0}
+.status-v2 .availability-bars i{display:block;flex:1;min-width:2px;background:#666;opacity:.75}
+.status-v2 .availability-bars .bar-ok{background:#777;opacity:.85}
+.status-v2 .availability-bars .bar-down{background:#d77d87}
+.status-v2 .availability-dates{display:flex;justify-content:space-between;color:#85858a;font-size:11px;margin:8px 0 24px}
+.status-v2 .availability-legend{gap:12px 15px}
+.status-v2 .status-performance{margin:28px 0 20px}
+.status-v2 .performance-card{margin:0}
+.status-v2 .performance-chart{height:175px;display:block;padding:12px 0;background:transparent}
+.status-v2 .performance-chart svg{width:100%;height:100%;overflow:visible}
+.status-v2 .performance-chart span{display:grid;place-items:center;height:100%}
+.status-v2 .performance-foot{display:grid;grid-template-columns:1fr auto 1fr}
+.status-v2 .performance-foot span:last-child{text-align:right}
+.status-v2 .process-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+.status-v2 .process-grid strong,.status-v2 .shard-grid strong{font-size:25px}
+.status-v2 .shard-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.status-v2 .incident-empty{padding:23px 0 3px}
+@media(max-width:760px){
+ .status-v2{width:calc(100% - 42px);padding:36px 0 55px}
+ .status-v2 .status-intro{gap:12px}
+ .status-v2 .status-intro h1{font-size:29px}
+ .status-v2 .status-intro p{font-size:13px}
+ .status-update-row{align-items:flex-start;flex-direction:column}
+ .status-update-row .status-controls{align-self:flex-end}
+ .status-v2 .status-overview,.status-v2 .status-group{padding:19px 17px}
+ .status-v2 .performance-chart{height:150px}
+ .status-v2 .process-grid{gap:25px 14px}
+ .status-v2 .process-grid strong,.status-v2 .shard-grid strong{font-size:22px}
+ .status-v2 .shard-grid{gap:8px}
+}
