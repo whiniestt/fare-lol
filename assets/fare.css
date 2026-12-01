@@ -6,7 +6,7 @@
 .brand-icon img{display:block;width:100%;height:100%;object-fit:cover}
 .loader-mark{border:0;animation:none;width:68px;height:68px;border-radius:15px;overflow:hidden}
 .loader-mark img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-art{background-image:linear-gradient(90deg,rgba(0,0,0,.24),rgba(0,0,0,.08)),url("https://cdn.discordapp.com/attachments/1575057674876227644/1575458288114602094/banner-3.jpg?ex=6b095b5e&is=6b0809de&hm=d48f10d99c9bf2800a7bde01c4efc6df3a52018b74217ce0d1df8b7d24d5606f");background-size:cover;background-position:center}
+.hero-art{background-image:linear-gradient(90deg,rgba(0,0,0,.24),rgba(0,0,0,.08)),url("https://cdn.discordapp.com/attachments/1570187902481072169/1577420061109518467/banner-3.jpg?ex=6b107e69&is=6b0f2ce9&hm=45f152ab3e3795b40601d32a46c8698d728be3350e6dbd90ae3fba40d2d57aba&");background-size:cover;background-position:center}
 .hero-art:before{content:none}
 .hero-art:after{content:'FARE / YOUR SERVER. YOUR CONTROL.';background:rgba(0,0,0,.46);padding:9px 12px;border-radius:5px;left:18px;bottom:16px;color:#fff}
 .fare-light-banner{display:block;width:100%;height:auto;max-height:245px;object-fit:cover;object-position:center;border:1px solid var(--line);border-radius:14px;margin:0 0 42px}
