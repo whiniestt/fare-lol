@@ -898,3 +898,90 @@ body{padding-top:0!important}
 #server-results .network-server-meta .network-members,#server-results .network-server-meta .network-protected{gap:5px!important}
 #server-results .network-server-meta .network-members svg,#server-results .network-server-meta .network-protected svg{width:18px!important;height:18px!important}
 }
+
+
+/* Fare status dashboard — responsive SynthX-inspired layout */
+.status-dashboard-link{display:inline-flex;align-items:center;justify-content:center;background:#ededf0;color:#101012;border-radius:11px;padding:13px 20px;font-size:14px;font-weight:700;min-height:48px}
+.fare-status-page{max-width:1120px;padding:44px 0 70px}
+.status-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin:8px 0 28px}
+.status-intro h1{font-size:clamp(32px,5vw,44px);letter-spacing:-.055em;line-height:1.1;margin:12px 0 8px}
+.status-intro p,.status-group p,.status-next-step p{color:#929397;margin:0}
+.status-support{margin-top:5px;padding:15px 17px;border:1px solid #303135;background:#151516;border-radius:9px;font-size:13px;font-weight:700;white-space:nowrap}
+.status-overview,.status-group{border:1px solid #292a2d;background:#111112;border-radius:12px;padding:22px 24px;margin:0 0 18px}
+.status-state{display:flex;align-items:center;gap:16px;padding:2px 0 18px}
+.status-check{width:30px;height:30px;border:2px solid #a8c7b8;color:#a8c7b8;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;flex:0 0 auto}
+.status-state strong{font-size:18px;font-weight:650}
+.status-state p{color:#99999d;font-size:13px;margin:3px 0 0}
+.status-overview-bottom{border-top:1px solid #242427;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#8c8c91;font-size:12px}
+.status-controls{display:flex;gap:9px}
+.status-controls button,.status-tabs button{border:1px solid #303034;background:#111113;color:#c7c7ca;border-radius:8px;padding:10px 14px;font-size:12px;cursor:pointer}
+.status-controls button:hover,.status-tabs button:hover{background:#222225}
+.status-group{padding:22px 23px}
+.status-group-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:19px;border-bottom:1px solid #242427;margin-bottom:0}
+.status-group-head h2,.availability-head h2,.status-section-heading h2{font-size:18px;letter-spacing:-.025em;margin:0;font-weight:700}
+.status-group-head>span{font-size:12px;color:#8f8f94}
+.status-service{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:21px 0;border-bottom:1px solid #242427}
+.status-service:last-child{border-bottom:0;padding-bottom:3px}
+.status-service strong{font-size:15px;font-weight:650}
+.status-service p{font-size:12px;margin-top:5px}
+.status-reading{display:grid;grid-template-columns:9px auto;align-items:center;column-gap:8px;text-align:right;color:#b7b7bb;font-size:13px;white-space:nowrap}
+.status-reading small{grid-column:2;color:#929297;font-size:11px;margin-top:4px}
+.status-dot,.legend-dot{width:8px;height:8px;border-radius:50%;background:#9fc8b5;display:inline-block}
+.status-dot-unknown{background:#77777d}.status-dot-down{background:#df8585}
+.availability-card{padding-bottom:19px}
+.availability-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.availability-head p{font-size:12px;margin-top:7px;max-width:360px}
+.availability-percent{text-align:right;font-size:28px;font-weight:700;line-height:1.2}
+.availability-percent small,.performance-value small{display:block;color:#8e8e93;font-size:11px;font-weight:400;margin-top:7px}
+.availability-empty{margin:25px 0 17px}
+.availability-bars{height:38px;display:flex;gap:2px;align-items:stretch;overflow:hidden;opacity:.4}
+.availability-bars:before{content:'';display:block;width:100%;background:repeating-linear-gradient(90deg,#777 0 3px,transparent 3px 5px)}
+.availability-empty>span{display:block;color:#77777d;font-size:11px;margin-top:8px}
+.availability-legend{display:flex;flex-wrap:wrap;gap:13px 18px;color:#a2a2a6;font-size:11px}
+.legend-dot{width:7px;height:7px;margin-right:7px}.legend-dot.degraded{background:#d9b66b}.legend-dot.unavailable{background:#d77d87}.legend-dot.nodata{background:#666}
+.status-explainer{border-top:1px solid #242427;margin-top:20px;padding-top:15px;color:#a4a4a8;font-size:12px}
+.status-explainer summary{cursor:pointer}.status-explainer p{margin-top:12px;line-height:1.7}
+.status-performance{margin:27px 0 18px}
+.status-section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 16px}
+.status-tabs{display:flex;border:1px solid #29292d;border-radius:8px;padding:3px;gap:2px}
+.status-tabs button{border:0;padding:8px 13px}.status-tabs button.active{background:#303034;color:#fff}
+.performance-card{margin:0}
+.performance-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.performance-top strong{font-size:15px}.performance-top p{font-size:12px;margin-top:6px;max-width:260px}
+.performance-value{text-align:right;font-size:27px;font-weight:700}.performance-chart{height:170px;margin:22px 0 13px;border-bottom:1px solid #29292d;display:flex;align-items:center;justify-content:center;color:#77777d;font-size:12px;background:linear-gradient(180deg,transparent,#ffffff03)}
+.performance-foot{display:flex;justify-content:space-between;gap:15px;color:#85858a;font-size:11px}
+.process-grid,.shard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;padding-top:22px}
+.process-grid span,.shard-grid span{display:block;color:#929297;font-size:12px;margin-bottom:8px}
+.process-grid strong,.shard-grid strong{font-size:25px;font-weight:500;letter-spacing:-.035em}
+.shard-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.status-footnote,.status-disclaimer{font-size:11px;line-height:1.7;color:#77777d;margin-top:20px}
+.incident-empty{padding:23px 0 3px;color:#8c8c91;font-size:13px}
+.status-next-step{border-top:1px solid #252528;border-bottom:1px solid #252528;padding:65px 0;margin-top:20px}
+.status-next-step h2{font-size:clamp(32px,5vw,46px);letter-spacing:-.06em;margin:13px 0 10px}
+.status-next-step .actions{justify-content:flex-start;margin-top:25px}
+@media(max-width:760px){
+ .fare-status-page{width:calc(100% - 42px);padding:36px 0 55px}
+ .status-intro{margin-top:5px}
+ .status-intro h1{font-size:31px}
+ .status-intro p{font-size:13px;max-width:240px}
+ .status-support{font-size:12px;padding:13px 12px}
+ .status-overview,.status-group{padding:19px 17px;border-radius:11px}
+ .status-state strong{font-size:15px}
+ .status-overview-bottom{align-items:flex-start;flex-direction:column}
+ .status-controls{align-self:flex-end}
+ .status-service{padding:18px 0}
+ .status-service strong{font-size:13px}
+ .status-service p{font-size:11px;max-width:220px}
+ .status-reading{font-size:12px}
+ .availability-head h2,.status-group-head h2,.status-section-heading h2{font-size:16px}
+ .availability-percent{font-size:25px}
+ .performance-chart{height:150px}
+ .process-grid{gap:25px 14px}
+ .process-grid strong,.shard-grid strong{font-size:22px}
+ .shard-grid{gap:8px}
+ .shard-grid span{font-size:11px}
+ .status-next-step{padding:52px 0}
+ .status-next-step p{font-size:13px;max-width:310px}
+ .status-next-step .actions{display:flex;flex-wrap:wrap}
+}
+@media(max-width:390px){.status-intro{gap:10px}.status-support{padding:11px 9px;font-size:11px}.status-reading{font-size:11px}.status-reading small{font-size:10px}}
