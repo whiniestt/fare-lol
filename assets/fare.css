@@ -1031,3 +1031,60 @@ body{padding-top:0!important}
  .status-v2 .process-grid strong,.status-v2 .shard-grid strong{font-size:22px}
  .status-v2 .shard-grid{gap:8px}
 }
+
+
+/* Fare footer — ZEON-inspired mobile layout */
+.fare-footer{margin-top:70px;padding:62px 0 34px;border-top:0;background:#070708;color:#eee;overflow:hidden}
+.fare-footer .shell{width:min(100% - 42px,1120px)}
+.footer-promo{max-width:760px;margin:0 auto 66px;padding:30px 28px 28px;border:1px solid #29292d;border-radius:20px;background:linear-gradient(145deg,#121214,#0d0d0e);box-shadow:0 24px 70px #0008}
+.footer-trust{display:flex;align-items:center;gap:13px;color:#929298;font-size:14px;margin-bottom:20px}
+.trust-orbs{display:flex;align-items:center;padding-left:3px}
+.trust-orbs>*{width:30px;height:30px;margin-left:-4px;border:2px solid #111;border-radius:50%;display:grid;place-items:center;background:#29292d;color:#fff;font-size:11px;font-style:normal}
+.trust-orbs b{background:#5865f2}
+.footer-promo h2{font-size:clamp(23px,4vw,32px);line-height:1.18;letter-spacing:-.045em;margin:0 0 13px;color:#f4f4f5}
+.footer-promo>p{max-width:540px;color:#9a9a9f;font-size:15px;line-height:1.65;margin:0 0 31px}
+.footer-discord-cta,.footer-dashboard-cta{min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:17px;font-size:15px;font-weight:700}
+.footer-discord-cta{background:#5865f2;color:#fff!important;margin-bottom:12px}
+.footer-dashboard-cta{background:#19191b;border:1px solid #343438;color:#f4f4f5!important}
+.footer-brand-mark{width:64px;height:64px;border-radius:18px;overflow:hidden;margin:0 0 52px;background:#171719}
+.footer-brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
+.footer-link-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 34px}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:19px}
+.footer-column h4,.footer-community>span,.footer-theme>span{font:12px var(--mono);font-weight:400;color:#73737a;margin:0 0 9px;letter-spacing:0}
+.footer-column a{font-size:15px;color:#d1d1d5;line-height:1.4}
+.footer-column a:hover,.footer-bottom a:hover{color:#fff}
+.footer-controls{border-top:1px solid #242427;margin-top:48px;padding-top:27px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.footer-community,.footer-theme{display:flex;flex-direction:column;gap:13px}
+.footer-community>a{min-height:52px;border-radius:28px;background:#5865f2;color:#fff!important;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;padding:0 16px}
+.footer-theme-buttons{display:flex;flex-wrap:wrap;gap:6px}
+.footer-theme-buttons button{background:#111113;border:1px solid #303035;color:#d5d5d8;border-radius:22px;padding:11px 12px;font-size:12px;cursor:pointer}
+.footer-wordmark{text-align:center;font-size:clamp(42px,11vw,86px);font-weight:800;letter-spacing:-.075em;color:#151517;margin:62px 0 25px;line-height:1}
+.footer-disclaimer{text-align:center;color:#77777e;font-size:12px;line-height:1.8;max-width:780px;margin:0 auto 45px}
+.footer-bottom{border-top:1px solid #242427;padding-top:24px;display:flex;justify-content:space-between;align-items:center;gap:18px;color:#77777e;font-size:12px}
+.footer-bottom>div{display:flex;gap:20px;flex-wrap:wrap}
+.footer-bottom a{color:#c4c4c8;font-size:12px}
+html[data-theme="light"] .fare-footer{background:#f0f0f2;color:#222}
+html[data-theme="light"] .footer-promo{background:linear-gradient(145deg,#fff,#e8e8eb);border-color:#d2d2d7}
+html[data-theme="light"] .footer-promo h2{color:#202024}
+html[data-theme="light"] .footer-promo>p,html[data-theme="light"] .footer-trust{color:#66666d}
+html[data-theme="light"] .footer-dashboard-cta,html[data-theme="light"] .footer-theme-buttons button{background:#fff;border-color:#d1d1d6;color:#222}
+html[data-theme="light"] .footer-column a,html[data-theme="light"] .footer-bottom a{color:#333}
+html[data-theme="light"] .footer-wordmark{color:#dedee2}
+html[data-theme="light"] .footer-disclaimer,html[data-theme="light"] .footer-bottom{color:#777}
+@media(max-width:600px){
+ .fare-footer{padding:55px 0 28px;margin-top:55px}
+ .footer-promo{padding:26px 27px 27px;margin-bottom:65px;border-radius:20px}
+ .footer-trust{font-size:13px}
+ .footer-promo>p{font-size:14px}
+ .footer-brand-mark{margin-bottom:52px}
+ .footer-link-grid{gap:48px 20px}
+ .footer-column{gap:19px}
+ .footer-column a{font-size:15px}
+ .footer-controls{margin-top:46px;gap:14px}
+ .footer-community>a{font-size:12px;padding:0 8px}
+ .footer-theme-buttons{display:grid;grid-template-columns:1fr}
+ .footer-theme-buttons button{text-align:left}
+ .footer-wordmark{margin-top:68px}
+ .footer-bottom{display:block;text-align:center;line-height:2.2}
+ .footer-bottom>div{justify-content:center;margin-top:12px;gap:15px}
+}
