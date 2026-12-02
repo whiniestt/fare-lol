@@ -2,47 +2,57 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505">
-<title>Getting Started — Fare Docs</title><meta name="description" content="Documentation for setting up and using Fare in your Discord server.">
-<link rel="stylesheet" href="/assets/fare.css?v=20261202-docs2"><script defer src="/assets/fare.js?v=20261202-docs3"></script>
+<title>Getting Started — Fare Docs</title><meta name="description" content="Learn how to invite, configure and use Fare in your Discord server.">
+<link rel="stylesheet" href="/assets/fare.css?v=20261202-docs4"><script defer src="/assets/fare.js?v=20261202-docs4"></script>
 <style>
-:root{--doc-muted:#929297;--doc-line:#242427}
-.docs-shell{max-width:820px;padding:0 0 110px}
-.docs-top{display:flex;align-items:center;gap:10px;color:#aaa;font-size:13px}
-.docs-badge{border:1px solid #343438;border-radius:999px;padding:5px 13px;color:#ddd;background:#111}
-.docs-intro{padding:56px 0 36px;border-bottom:1px solid var(--doc-line)}
-.docs-kicker{font:10px var(--mono);letter-spacing:.18em;color:#85858b;text-transform:uppercase}
-.docs-intro h1{font-size:clamp(43px,8vw,68px);letter-spacing:-.075em;line-height:1.02;margin:20px 0 14px;font-weight:600}
-.docs-intro p,.docs-section>p{color:var(--doc-muted);font-size:15px;line-height:1.9;max-width:700px;margin:0}
-.docs-section{padding:40px 0;border-bottom:1px solid var(--doc-line);scroll-margin-top:30px}
-.docs-section h2{font-size:clamp(27px,5vw,36px);letter-spacing:-.06em;margin:0 0 12px;font-weight:600}
-.docs-section>p{margin-bottom:26px}
-.docs-steps{display:grid;gap:27px;margin-top:30px}
-.docs-step{display:grid;grid-template-columns:34px 1fr;gap:17px;position:relative}
-.docs-step:not(:last-child):before{content:'';position:absolute;left:16px;top:35px;bottom:-27px;width:1px;background:#242427}
-.step-num{width:32px;height:32px;border:1px solid #333338;border-radius:50%;display:grid;place-items:center;font:12px var(--mono);color:#e5e5e7;background:#0b0b0c;z-index:1}
-.docs-step h3{font-size:17px;margin:1px 0 9px;font-weight:650}
-.docs-step p{font-size:14px;line-height:1.9;color:#99999f;margin:0;max-width:650px}
-.docs-step a.inline-link{color:#e8e8eb;text-decoration:underline;text-underline-offset:4px}
-.docs-code{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#101012;border:1px solid #29292d;border-radius:8px;padding:12px 14px;margin:14px 0 0;font:13px var(--mono);color:#e7e7e9;max-width:480px}
-.docs-code button{border:1px solid #353539;background:#1a1a1d;color:#ddd;border-radius:6px;padding:6px 10px;font-size:11px}
-.docs-callout{border:1px solid #303034;background:#101012;border-radius:10px;padding:16px 18px;margin:24px 0;color:#b8b8bd;font-size:13px;line-height:1.8}
+:root{--d-muted:#929297;--d-line:#242528}
+.docs-shell{width:min(680px,calc(100% - 34px));padding:0 0 110px}
+.docs-top{height:58px;display:flex;align-items:center;gap:9px;font-size:13px;color:#ddd}
+.docs-top .docs-badge{font-size:10px;padding:3px 9px;border-radius:999px;background:#171719;border:1px solid #303135;color:#bdbdc1}
+.docs-intro{padding:25px 0 28px;border-bottom:1px solid var(--d-line)}
+.docs-kicker{font:10px var(--mono);letter-spacing:.12em;color:#8b8b91;margin-bottom:8px}
+.docs-intro h1{font-size:clamp(32px,6vw,43px);letter-spacing:-.065em;line-height:1.08;margin:0 0 8px;font-weight:650;color:#f2f2f3}
+.docs-intro p,.docs-section>p{font-size:13px;line-height:1.85;color:var(--d-muted);margin:0}
+.docs-section{padding:27px 0 31px;border-bottom:1px solid var(--d-line);scroll-margin-top:25px}
+.docs-section h2{font-size:21px;letter-spacing:-.045em;margin:0 0 9px;font-weight:600;color:#f1f1f2}
+.docs-section>p{margin-bottom:22px}
+.docs-steps{display:grid;gap:23px;margin-top:22px}
+.docs-step{display:grid;grid-template-columns:23px minmax(0,1fr);gap:12px;position:relative}
+.docs-step:not(:last-child):before{content:'';position:absolute;left:10px;top:23px;bottom:-23px;width:1px;background:#292a2d}
+.step-num{width:21px;height:21px;border:1px solid #33353a;border-radius:50%;display:grid;place-items:center;font:10px var(--mono);color:#e7e7e9;background:#101012;z-index:1}
+.docs-step h3{font-size:13px;margin:1px 0 8px;font-weight:650;color:#ededee}
+.docs-step p{font-size:12px;line-height:1.9;color:#a0a0a5;margin:0}
+.docs-step strong{color:#e5e5e7;font-weight:600}
+.docs-step a.inline-link{color:#e8e8eb;text-decoration:underline;text-underline-offset:3px}
+.docs-code{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#09090a;border:1px solid #242529;border-radius:10px;padding:10px 12px;margin:11px 0 0;font:11px var(--mono);color:#e7e7e9;max-width:100%;min-width:0}
+.docs-code span{overflow-wrap:anywhere}
+.docs-code button{flex:none;border:1px solid #34363a;background:#151618;color:#ddd;border-radius:7px;padding:5px 8px;font-size:10px}
+.docs-callout{border:1px solid #292a2e;background:#0c0c0e;border-radius:10px;padding:13px 14px;margin:20px 0;color:#aaaab0;font-size:12px;line-height:1.8}
 .docs-callout strong{color:#eee}
-.docs-cards{display:grid;gap:12px;margin-top:25px}
-.docs-card{display:grid;grid-template-columns:46px 1fr 18px;gap:15px;align-items:center;padding:19px;border:1px solid #29292d;border-radius:14px;background:linear-gradient(135deg,#101012,#080809);transition:.2s}
-.docs-card:hover{border-color:#55555b;transform:translateY(-2px)}
-.docs-card-icon{width:42px;height:42px;border:1px solid #343438;border-radius:11px;display:grid;place-items:center;color:#ddd;font-size:17px;background:#141416}
-.docs-card h3{font-size:16px;margin:0 0 4px}.docs-card p{font-size:13px;line-height:1.6;color:#929297;margin:0}.docs-card .arrow{color:#999}
-.docs-command-groups{display:grid;gap:12px;margin-top:24px}
-.docs-command-group{border:1px solid #29292d;border-radius:12px;background:#0b0b0c;padding:17px 18px}
-.docs-command-group h3{font-size:15px;margin:0 0 7px}
-.docs-command-group p{font-size:13px;line-height:1.8;color:#99999f;margin:0}
-.docs-command-group code,.docs-section code{font:12px var(--mono);color:#eee;background:#171719;border:1px solid #2b2b30;padding:3px 6px;border-radius:5px}
+.docs-cards{display:grid;gap:10px;margin-top:20px}
+.docs-card{display:grid;grid-template-columns:34px minmax(0,1fr) 15px;gap:12px;align-items:center;padding:13px;border:1px solid #252629;border-radius:12px;background:linear-gradient(135deg,#0d0d0f,#080809);transition:border-color .2s,transform .2s;min-height:74px}
+.docs-card:hover{border-color:#55575b;transform:translateY(-1px)}
+.docs-card-icon{width:31px;height:31px;border:1px solid #303237;border-radius:9px;display:grid;place-items:center;color:#c8c8cc;font-size:13px;background:#141416}
+.docs-card h3{font-size:12px;margin:0 0 3px;color:#eee;font-weight:600}
+.docs-card p{font-size:11px;line-height:1.55;color:#929297;margin:0}
+.docs-card .arrow{color:#77787e;font-size:13px}
+.docs-support{display:flex;align-items:center;gap:9px;border:1px solid #252629;background:#0c0c0e;border-radius:9px;padding:11px 12px;margin-top:13px;color:#a5a5aa;font-size:11px}
+.docs-support b{color:#e7e7e8;font-weight:600}
+.docs-next{border:1px solid #252629;border-radius:11px;padding:14px;margin-top:25px;background:#0b0b0d}
+.docs-next small{display:block;color:#77787d;font:9px var(--mono);letter-spacing:.1em;margin-bottom:5px}
+.docs-next b{display:block;font-size:13px;color:#eee}
+.docs-next span{font-size:11px;color:#929297}
+.docs-stuck{border:1px solid #292a2e;border-radius:13px;padding:16px;margin-top:12px;background:#0d0d0f}
+.docs-stuck h3{font-size:13px;margin:0 0 5px}
+.docs-stuck p{font-size:11px;line-height:1.7;color:#99999f;margin:0 0 12px}
+.docs-help-btn{display:inline-flex;padding:8px 13px;border-radius:999px;background:#e7e7e9;color:#09090a;font-size:10px;font-weight:700}
 .docs-progress{display:none}
 @media(max-width:760px){
-.docs-shell{max-width:none}.docs-intro{padding:43px 0 30px}.docs-section{padding:32px 0}
-.docs-progress{display:flex;position:fixed;z-index:30;left:12px;right:12px;bottom:14px;min-height:58px;align-items:center;gap:12px;padding:10px 16px;border:1px solid #36363a;border-radius:999px;background:rgba(12,12,14,.94);backdrop-filter:blur(20px);box-shadow:0 12px 35px #000b}
-.docs-progress-ring{width:24px;height:24px;border:3px solid #4a4a50;border-right-color:#eee;border-radius:50%;flex:none;transform:rotate(-35deg)}
-.docs-progress-copy{font-size:11px;color:#9d9da3;line-height:1.4}.docs-progress-copy b{font-size:14px;color:#eee;font-weight:600;margin-left:7px}
+.docs-shell{width:calc(100% - 34px);max-width:520px}
+.docs-intro{padding:24px 0 26px}.docs-section{padding:27px 0 30px}
+.docs-progress{display:flex;position:fixed;z-index:30;left:10px;right:10px;bottom:12px;min-height:52px;align-items:center;gap:11px;padding:9px 13px;border:1px solid #38393d;border-radius:999px;background:rgba(12,12,14,.96);backdrop-filter:blur(20px);box-shadow:0 12px 35px #000b}
+.docs-progress-ring{width:20px;height:20px;border:2px solid #4a4b50;border-right-color:#eee;border-radius:50%;flex:none;transform:rotate(-35deg)}
+.docs-progress-copy{font-size:10px;color:#99999f;line-height:1.4}.docs-progress-copy b{font-size:12px;color:#eee;font-weight:600;margin-left:6px}
 }
 </style>
 </head>
@@ -50,7 +60,7 @@
 <div class="loader" aria-hidden="false"><div class="loader-inner"><div class="loader-word">Fare</div><div class="loader-line"><span></span></div></div></div>
 <div class="shell">
 <header class="topbar">
-<a class="brand" href="/" aria-label="Fare home"><span class="brand-icon"><img src="https://cdn.discordapp.com/attachments/1570187902481072169/1577420060782231773/f-logo-v7.png?ex=6b107e69&is=6b0f2ce9&hm=9288ae7e457baa081b0ae524bde3bced4dbbfa16cfca3ca63295319ee4b48052&" alt=""></span><span class="brand-word">FARE</span></a>
+<a class="brand" href="/" aria-label="Fare home"><span class="brand-icon"><img src="https://cdn.discordapp.com/attachments/1570187902481072169/1577420060782231773/f-logo-v7.png?ex=6b107e69&is=6b0f2ce9&hm=9288ae7e457baa081b0ae524bde3bced4dbbfa16cfca3ca63295319ee4b48052&" alt=""></span><span class="brand-word">Fare</span></a>
 <a class="docs-badge" href="/docs/">Docs</a>
 <div class="header-actions"><div class="theme-wrap"><button class="theme-toggle" type="button" aria-label="Choose colour theme" aria-expanded="false"><span class="theme-glyph">◐</span><span class="theme-label">SYSTEM</span></button><div class="theme-menu" hidden><button type="button" data-theme-choice="dark">Dark</button><button type="button" data-theme-choice="light">Light</button><button type="button" data-theme-choice="system">System</button></div></div><button class="mobile-toggle" aria-expanded="false" aria-label="Open menu">☰</button></div>
 </header>
@@ -59,36 +69,39 @@
 <main class="shell docs-shell">
 <div class="docs-top"><span>◈</span><span>Fare</span><span>/</span><span class="docs-badge">Docs</span></div>
 <header class="docs-intro"><div class="docs-kicker">OVERVIEW</div><h1>Getting Started</h1><p>Add Fare to your server and set it up. Learn the basics, find the right commands, and explore the tools available to your community.</p></header>
-<section class="docs-section" id="adding-fare"><h2>Adding Fare</h2><p>Invite Fare to a server where you have permission to manage the server and its bot integrations.</p>
+<section class="docs-section" id="adding-fare"><h2>Adding Fare</h2><p>Invite Fare to your Discord server and complete the first setup.</p>
 <div class="docs-steps">
-<div class="docs-step"><span class="step-num">1</span><div><h3>Invite Fare</h3><p>Open the official invite and choose the Discord server where you want to add Fare. Review the permissions before authorising.</p><a class="btn" style="margin-top:14px" href="https://discord.com/oauth2/authorize?client_id=1514506916993306744&permissions=8&integration_type=0&scope=bot+applications.commands">Invite Fare ↗</a></div></div>
-<div class="docs-step"><span class="step-num">2</span><div><h3>Open your server</h3><p>Return to Discord after the invite is complete. Make sure Fare appears in your server's member list and has the permissions needed for the features you plan to use.</p></div></div>
-<div class="docs-step"><span class="step-num">3</span><div><h3>Open the help menu</h3><p>Use Fare's prefix command to view the command menu and browse its modules.</p><div class="docs-code"><span>,help</span><button class="copy-doc" data-copy=",help">Copy</button></div></div></div>
+<div class="docs-step"><span class="step-num">1</span><div><h3>Invite Fare</h3><p>Add Fare with the permissions it asks for, so its moderation and server tools can work correctly.</p><a class="btn" style="margin-top:11px;padding:8px 13px;font-size:10px" href="https://discord.com/oauth2/authorize?client_id=1514506916993306744&permissions=8&integration_type=0&scope=bot+applications.commands">Invite Fare ↗</a></div></div>
+<div class="docs-step"><span class="step-num">2</span><div><h3>Choose your server</h3><p>Open the invite link while signed in to Discord. Select the server you manage and review the permissions before authorising.</p></div></div>
+<div class="docs-step"><span class="step-num">3</span><div><h3>Open the help menu</h3><p>Run the help command in your server to browse Fare's command categories and available tools.</p><div class="docs-code"><span>,help</span><button class="copy-doc" data-copy=",help">Copy</button></div></div></div>
 </div></section>
-<section class="docs-section" id="changing-settings"><h2>Changing settings</h2><p>Most server configuration is done with commands. Some commands require Manage Server, Manage Roles, or another Discord permission.</p>
-<div class="docs-callout"><strong>Not sure what to run?</strong> Start with <code>,help</code>. For a specific command, use <code>,help command</code> where supported, or check its entry in the Commands directory.</div>
-<div class="docs-step"><span class="step-num">↗</span><div><h3>Understand command syntax</h3><p>Replace placeholders such as <code>&lt;member&gt;</code> and <code>&lt;reason&gt;</code> with real values. Items in square brackets are optional where shown.</p><div class="docs-code"><span>,command &lt;required value&gt; [optional value]</span><button class="copy-doc" data-copy=",command &lt;required value&gt; [optional value]">Copy</button></div></div></div>
+<section class="docs-section" id="changing-settings"><h2>Changing settings</h2><p>Open one feature's card with <code>,config</code>, or browse the available commands with <code>,help</code>. Some features also have their own setup commands.</p>
+<div class="docs-steps">
+<div class="docs-step"><span class="step-num">1</span><div><h3>Open the configuration menu</h3><p>Use the configuration command in a channel where Fare can send messages. Follow the menu prompts for the feature you want to change.</p><div class="docs-code"><span>,config</span><button class="copy-doc" data-copy=",config">Copy</button></div></div></div>
+<div class="docs-step"><span class="step-num">2</span><div><h3>Run a command directly</h3><p>Use a command from the <a class="inline-link" href="/commands/">Commands directory</a> when you already know what you need. For example, moderation commands may require the matching Discord permissions.</p><div class="docs-code"><span>,help moderation</span><button class="copy-doc" data-copy=",help moderation">Copy</button></div></div></div>
+</div>
+<div class="docs-callout"><strong>Command syntax</strong><br>Replace values in angle brackets with real values. Square brackets indicate optional values when shown. Your bot prefix may be different if it has been changed in your server.</div>
+<div class="docs-code"><span>,command &lt;member&gt; [reason]</span><button class="copy-doc" data-copy=",command &lt;member&gt; [reason]">Copy</button></div>
+<p style="margin-top:17px">Everything is also available in the <a class="inline-link" href="/commands/">Commands directory</a>, where you can search and browse by category.</p>
 </section>
-<section class="docs-section" id="where-next"><h2>Where to go next</h2><p>Choose a guide based on what you want to set up in your server.</p><div class="docs-cards">
-<a class="docs-card" href="/commands/"><span class="docs-card-icon">⌘</span><div><h3>Commands</h3><p>Browse Fare's command modules and command names.</p></div><span class="arrow">↗</span></a>
-<a class="docs-card" href="/features/"><span class="docs-card-icon">◇</span><div><h3>Features</h3><p>Explore moderation, security and community tools.</p></div><span class="arrow">↗</span></a>
-<a class="docs-card" href="/faq/"><span class="docs-card-icon">?</span><div><h3>FAQ</h3><p>Find answers to common setup and usage questions.</p></div><span class="arrow">↗</span></a>
-<a class="docs-card" href="https://discord.gg/rgvaneUnDe"><span class="docs-card-icon">◎</span><div><h3>Support</h3><p>Get help from the Fare support community.</p></div><span class="arrow">↗</span></a>
-</div></section>
-<section class="docs-section" id="command-overview"><h2>Command overview</h2><p>These are command names present in Fare's current bot repository. Availability can depend on permissions, configuration and bot status.</p><div class="docs-command-groups">
-<div class="docs-command-group"><h3>General</h3><p><code>,help</code> <code>,ping</code> <code>,avatar</code> <code>,banner</code> <code>,userinfo</code> <code>,serverinfo</code> <code>,profile</code> <code>,invite</code> <code>,uptime</code></p></div>
-<div class="docs-command-group"><h3>Moderation</h3><p><code>,ban</code> <code>,kick</code> <code>,mute</code> <code>,unmute</code> <code>,warn</code> <code>,purge</code> <code>,lock</code> <code>,unlock</code> <code>,slowmode</code> <code>,snipe</code> <code>,softban</code></p></div>
-<div class="docs-command-group"><h3>Security</h3><p><code>,antinuke</code> <code>,whitelist</code> <code>,mainrole</code> <code>,panicmode</code></p></div>
-<div class="docs-command-group"><h3>Giveaways</h3><p><code>,gcreate</code> <code>,gend</code> <code>,glist</code> <code>,greroll</code> <code>,gdelete</code></p></div>
-<div class="docs-command-group"><h3>Music</h3><p><code>,play</code> <code>,pause</code> <code>,resume</code> <code>,queue</code> <code>,skip</code> <code>,volume</code> <code>,loop</code> <code>,shuffle</code> <code>,lyrics</code></p></div>
-<div class="docs-command-group"><h3>Fun</h3><p><code>,hug</code> <code>,pat</code> <code>,pet</code> <code>,meme</code> <code>,joke</code> <code>,truth</code> <code>,dare</code> <code>,roll</code> and many more reaction commands.</p></div>
-<div class="docs-command-group"><h3>Bot settings & AI</h3><p><code>,prefix</code> <code>,customize</code> <code>,ai</code> <code>,premium</code> <code>,boticon</code> <code>,botbanner</code></p></div>
-</div></section>
+<section class="docs-section" id="where-next"><h2>Where to go next</h2><p>Choose a guide to continue setting up your server.</p>
+<div class="docs-cards">
+<a class="docs-card" href="/commands/"><span class="docs-card-icon">↗</span><div><h3>Moderation</h3><p>Jail, mute roles and manage your server.</p></div><span class="arrow">↗</span></a>
+<a class="docs-card" href="/commands/"><span class="docs-card-icon">⛨</span><div><h3>Antinuke</h3><p>Stop compromised accounts from wrecking your server.</p></div><span class="arrow">↗</span></a>
+<a class="docs-card" href="/features/"><span class="docs-card-icon">◇</span><div><h3>Automod</h3><p>Filter spam, links and unwanted words.</p></div><span class="arrow">↗</span></a>
+<a class="docs-card" href="/features/"><span class="docs-card-icon">♧</span><div><h3>Welcome messages</h3><p>Greet new members when they join.</p></div><span class="arrow">↗</span></a>
+<a class="docs-card" href="/commands/"><span class="docs-card-icon">☷</span><div><h3>Configure</h3><p>Learn how Fare's settings and menus work.</p></div><span class="arrow">↗</span></a>
+<a class="docs-card" href="/premium/"><span class="docs-card-icon">♥</span><div><h3>Premium</h3><p>Higher limits and additional features.</p></div><span class="arrow">↗</span></a>
+</div>
+<a class="docs-support" href="https://discord.gg/rgvaneUnDe"><span style="color:#b8d89b">●</span><span>Need help? Join the <b>Support Server.</b></span><span style="margin-left:auto">↗</span></a>
+<div class="docs-next"><small>NEXT</small><b>Premium</b><span>Overview</span></div>
+<div class="docs-stuck"><h3>Still stuck?</h3><p>Ask in the support server and someone from the team can help you set it up.</p><a class="docs-help-btn" href="https://discord.gg/rgvaneUnDe">Get help ↗</a></div>
+</section>
 </main>
-<div class="docs-progress" aria-live="polite"><span class="docs-progress-ring"></span><span class="docs-progress-copy">1 / 4 <b id="progress-title">Adding Fare</b></span></div>
+<div class="docs-progress" aria-live="polite"><span class="docs-progress-ring"></span><span class="docs-progress-copy"><span id="progress-count">1 / 3</span><b id="progress-title">Adding Fare</b></span></div>
 <footer class="footer"><div class="shell"><div class="footer-grid"><div><a class="brand" href="/"><span class="brand-icon">F</span><span>FARE</span></a><p>One bot for the systems that keep your Discord community running.</p></div><div><h4>EXPLORE</h4><div class="footer-links"><a href="/features/">Features</a><a href="/commands/">Commands</a><a href="/premium/">Premium</a></div></div><div><h4>RESOURCES</h4><div class="footer-links"><a href="/docs/">Documentation</a><a href="/faq/">FAQ</a><a href="/status/">Status</a></div></div><div><h4>COMMUNITY</h4><div class="footer-links"><a href="https://discord.gg/rgvaneUnDe">Support server</a><a href="/dashboard/">Dashboard</a></div></div></div><div class="copyright"><span>© 2026 FARE</span><span>BUILT FOR COMMUNITIES · YOUR SERVER, YOUR CONTROL</span></div></div></footer>
 <a class="float-help" href="https://discord.gg/rgvaneUnDe" aria-label="Fare support">?</a><button class="to-top" aria-label="Back to top">↑</button>
 <script>
-(()=>{const sections=[...document.querySelectorAll('.docs-section')],title=document.getElementById('progress-title');const names=['Adding Fare','Changing settings','Where to go next','Command overview'];function update(){let active=0;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.58)active=i});if(title)title.textContent=names[active]||names[0];const bar=document.querySelector('.docs-progress-copy');if(bar)bar.firstChild.textContent=(active+1)+' / '+sections.length+' ';}addEventListener('scroll',update,{passive:true});update();document.querySelectorAll('.copy-doc').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1300)}catch{b.textContent='Unavailable'}}));})();
+(()=>{const sections=[...document.querySelectorAll('.docs-section')],title=document.getElementById('progress-title'),count=document.getElementById('progress-count'),names=['Adding Fare','Changing settings','Where to go next'];function update(){let active=0;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.58)active=i});if(title)title.textContent=names[active]||names[0];if(count)count.textContent=(active+1)+' / '+sections.length;}addEventListener('scroll',update,{passive:true});update();document.querySelectorAll('.copy-doc').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1300)}catch{b.textContent='Unavailable'}}));})();
 </script>
 </body></html>
