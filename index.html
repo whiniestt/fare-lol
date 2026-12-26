@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fare · Discord bot</title>
+<meta name="description" content="Fare: moderation, private voice rooms and music for Discord servers.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <img class="banner" src="assets/banner.png" alt="">
+  <header class="topbar">
+    <a href="index.html" aria-label="Home"><img class="logo" src="assets/logo.png" alt=""></a>
+    <button class="pill" data-menu-toggle aria-expanded="false">Home ▾</button>
+    <button class="icon-btn" data-menu-toggle aria-label="Open menu">☰</button>
+    <nav class="menu" data-menu>
+      <a href="index.html">Home<small>Back to landing</small></a>
+      <a href="commands.html">Commands<small>Browse the directory</small></a>
+      <a href="dashboard.html">Dashboard<small>Manage your servers</small></a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="eyebrow"><img src="assets/logo.png" alt="">FARE / DISCORD BOT</div>
+    <h1>Built for busy servers.<br>Simple to run.<br><span class="dim">One bot.</span></h1>
+    <p class="lede">Moderation, private voice rooms and music for your Discord server, all from one bot.</p>
+    <div class="btns">
+      <a class="btn light" href="https://discord.com/oauth2/authorize?client_id=1514506916993306744&amp;scope=bot+applications.commands&amp;permissions=8">+ Invite Fare</a>
+      <a class="btn" href="#explore">Explore ↓</a>
+    </div>
+    <nav class="links" id="explore">
+      <a class="link active" href="commands.html"><span class="ic">⌘</span><div><b>Commands</b><span>Browse the directory</span></div><span class="arrow">↗</span></a>
+      <a class="link" href="dashboard.html"><span class="ic">▤</span><div><b>Dashboard</b><span>Manage your servers</span></div><span class="arrow">↗</span></a>
+    </nav>
+  </main>
+
+  <section>
+    <h2>Join to create <span class="dim">voice rooms</span></h2>
+    <p class="sub">Members join a lobby and get a room of their own. They can lock it, rename it or set a user limit.</p>
+    <div class="win">
+      <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span>fare · voice</span><span></span></div>
+      <div class="win-body">
+        <div class="row">Voice channels</div>
+        <div class="row on">Join to create</div>
+        <div class="row">alex's room <span class="green">0:00</span></div>
+        <div class="grid3">
+          <div class="tile">Lock</div><div class="tile">Unlock</div><div class="tile">Hide</div>
+          <div class="tile">Reveal</div><div class="tile">Disconnect</div><div class="tile">Claim</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Commands <span class="dim">at a glance</span></h2>
+    <p class="sub">A quick look at moderation and permissions in action.</p>
+    <div class="win">
+      <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span>fare · commands</span><span></span></div>
+      <div class="win-body">
+        <div class="row on">Moderation ›</div>
+        <div class="row">Permissions</div>
+        <div class="row">Anti-raid</div>
+        <div class="row"># staff-chat</div>
+        <div class="row">mod · ,ban @spammer</div>
+        <div class="row"><b style="color:var(--text)">Fare</b><span class="tag">APP</span></div>
+        <div class="chat">@spammer was banned for 7 days.</div>
+      </div>
+    </div>
+    <div class="mid"><a class="btn" href="commands.html">Browse all commands ›</a></div>
+  </section>
+
+  <section>
+    <h2>Inside <span class="dim">Fare</span></h2>
+    <div class="card">
+      <h3>Anti-raid</h3>
+      <p>Stop mass joins and bans before they spread. Choose which roles can run sensitive actions.</p>
+      <a class="more" href="commands.html">Security commands ↗</a>
+    </div>
+    <div class="card">
+      <h3>Voice rooms</h3>
+      <p>Give every member a room in one click. Lock it, rename it, or pass it along.</p>
+      <a class="more" href="commands.html">Voice commands ↗</a>
+    </div>
+    <div class="card">
+      <h3>Music</h3>
+      <p>Play tracks in voice chat with a shared queue everyone can add to.</p>
+      <a class="more" href="commands.html">Music commands ↗</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Fare</span>
+    <a href="#">Documentation</a>
+    <a href="https://discord.gg/rgvaneUnDe">Support server</a>
+    <a href="#">Terms</a>
+    <a href="#">Privacy</a>
+    <span>© 2026</span>
+  </footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
