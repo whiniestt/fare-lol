@@ -109,3 +109,33 @@ footer span:last-child{margin-left:auto}
 
 .plain-list{margin:16px 0 0 18px;color:var(--muted);font:400 14px var(--sans);line-height:1.8}
 .plain-list li{padding-left:4px;margin:5px 0}
+
+
+/* Live status page */
+.status-page{padding-top:56px}
+.status-page>.sub{max-width:560px}
+.status-overview{display:flex;align-items:center;gap:14px;margin-top:30px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.status-indicator{width:11px;height:11px;flex:none;border-radius:50%;background:var(--muted)}
+.status-overview>div{min-width:0;flex:1}
+.status-overview strong{display:block;font:600 16px var(--sans)}
+.status-overview small{display:block;margin-top:3px;color:var(--muted);font:400 12px var(--mono)}
+.status-overview time{color:var(--muted);font:400 11px var(--mono);text-align:right}
+.status-overview[data-state="operational"] .status-indicator{background:var(--online)}
+.status-overview[data-state="degraded"] .status-indicator{background:#d6a64b}
+.status-overview[data-state="outage"] .status-indicator{background:#d45b5b}
+.status-overview[data-state="checking"] .status-indicator,.status-overview[data-state="unknown"] .status-indicator{background:var(--muted)}
+.status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.status-card{padding:19px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.status-card>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.status-card h3{font:600 15px var(--sans)}
+.service-state{font:500 11px var(--mono);color:var(--muted);white-space:nowrap}
+.status-card[data-state="operational"] .service-state{color:var(--online)}
+.status-card[data-state="degraded"] .service-state{color:#d6a64b}
+.status-card[data-state="outage"] .service-state{color:#d45b5b}
+.status-card p{margin-top:10px;color:var(--muted);font:400 13px var(--sans)}
+.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.metric{padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.metric span{display:block;color:var(--muted);font:400 11px var(--mono)}
+.metric strong{display:block;margin-top:8px;font:600 20px var(--sans);overflow-wrap:anywhere}
+.status-footnote{margin:24px 0;color:var(--muted);font:400 12px var(--mono)}
+@media(max-width:560px){.status-grid{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.status-overview{align-items:flex-start;flex-wrap:wrap}.status-overview time{width:100%;text-align:left;padding-left:25px}}
