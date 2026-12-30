@@ -4,219 +4,261 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fare · Discord bot</title>
-<meta name="description" content="Fare: moderation, private voice rooms and music for Discord servers.">
+<meta name="description" content="Fare brings moderation, server security, voice rooms, music and community tools to Discord.">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="wrap">
-  <img class="banner" src="assets/banner.png" alt="">
-  <header class="topbar">
-    <a href="index.html" aria-label="Home"><img class="logo" src="assets/logo.png" alt=""></a>
-    <button class="pill" data-menu-toggle aria-expanded="false">Home </button>
-    <button class="icon-btn" data-menu-toggle aria-label="Open menu">Menu</button>
-    <nav class="menu" data-menu>
-      <a href="index.html">Home<small>Back to landing</small></a>
-      <a href="commands.html">Commands<small>Browse the directory</small></a>
-      <a href="guide.html">Getting started<small>Setup and help</small></a>
-      <a href="premium.html">Premium<small>Plans and benefits</small></a>
-      <a href="support.html">Support<small>Get help with Fare</small></a>
-      <a href="faq.html">FAQ<small>Common questions</small></a>
-      <a href="status.html">Status<small>Live service health</small></a>
-      <a href="dashboard.html">Dashboard<small>Dashboard availability</small></a>
-    </nav>
-  </header>
+<body class="home-reference">
+<div class="home-shell">
+<header class="home-header">
+  <a class="home-brand" href="index.html" aria-label="Fare home"><img src="assets/logo.png" alt="Fare"></a>
+  <button class="home-page-select" data-menu-toggle aria-expanded="false"><span>Home</span><span class="select-chevron">⌄</span></button>
+  <button class="home-menu-button" data-menu-toggle aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="menu home-menu" data-menu>
+    <a href="index.html">Home<small>Back to Fare</small></a>
+    <a href="commands.html">Commands<small>Browse Fare commands</small></a>
+    <a href="status.html">Status<small>Live service health</small></a>
+    <a href="studio.html">Studio<small>Build custom messages</small></a>
+    <a href="dashboard.html">Dashboard<small>Manage your servers</small></a>
+    <a href="vanity.html">Vanity<small>Server rewards</small></a>
+    <a href="premium.html">Premium<small>Fare Premium</small></a>
+    <a href="faq.html">FAQ<small>Common questions</small></a>
+    <a href="guide.html">Documentation<small>Setup and guides</small></a>
+    <a href="support.html">Support<small>Get help with Fare</small></a>
+  </nav>
+</header>
 
-  <main class="hero">
-    <div class="eyebrow"><img src="assets/logo.png" alt="">FARE / DISCORD BOT</div>
-    <h1>Your rules.<br><span class="dim">One bot.</span></h1>
-    <p class="lede">Protect your server, give members their own voice rooms, and keep your community moving. Manage it all with Fare.</p>
-    <div class="btns">
-      <a class="btn light" href="https://discord.com/oauth2/authorize?client_id=1514506916993306744&amp;scope=bot+applications.commands&amp;permissions=8">+ Invite Fare</a>
-      <a class="btn" href="#explore">Explore</a>
+<main>
+<section class="home-hero">
+  <div class="home-eyebrow"><img src="assets/logo.png" alt=""><span>FARE / DISCORD BOT</span></div>
+  <h1>Your server.<br>Your rules.<br><span>One bot.</span></h1>
+  <p class="home-lede">Protect your server, give members their own voice rooms, and play music together. Manage it all with Fare.</p>
+  <div class="home-actions">
+    <a class="home-button home-button-primary" href="https://discord.com/oauth2/authorize?client_id=1514506916993306744&amp;scope=bot+applications.commands&amp;permissions=8"><span>＋</span> Invite Fare</a>
+    <a class="home-button home-button-secondary" href="#explore">Explore <span>↓</span></a>
+  </div>
+  <nav class="home-quick-links" id="explore" aria-label="Explore Fare">
+    <a class="home-quick-link" href="status.html"><span class="quick-icon">⌁</span><span class="quick-copy"><b>Status</b><small>Check service health</small></span><span class="quick-arrow">↗</span></a>
+    <a class="home-quick-link" href="studio.html"><span class="quick-icon">◉</span><span class="quick-copy"><b>Studio</b><small>Build custom messages</small></span><span class="quick-arrow">↗</span></a>
+    <a class="home-quick-link" href="vanity.html"><span class="quick-icon">⌁</span><span class="quick-copy"><b>Vanity</b><small>Server rewards and setup</small></span><span class="quick-arrow">↗</span></a>
+    <a class="home-quick-link" href="faq.html"><span class="quick-icon">?</span><span class="quick-copy"><b>Help</b><small>Read common questions</small></span><span class="quick-arrow">↗</span></a>
+    <a class="home-quick-link" href="commands.html"><span class="quick-icon">⌘</span><span class="quick-copy"><b>Commands</b><small>Find a Fare command</small></span><span class="quick-arrow">→</span></a>
+    <a class="home-quick-link" href="https://discord.gg/rgvaneUnDe"><span class="quick-icon">◇</span><span class="quick-copy"><b>Discord</b><small>Join our community</small></span><span class="quick-arrow">→</span></a>
+  </nav>
+</section>
+
+<section class="home-community" id="communities">
+  <div class="home-section-kicker">COMMUNITIES</div>
+  <h2>On Discord <span>/ with Fare</span></h2>
+  <div class="community-heading-row">
+    <p class="community-stat-line"><strong id="community-members">—</strong> members <i>·</i> <strong id="community-servers">—</strong> servers</p>
+    <button class="community-motion-toggle" id="community-toggle" type="button" aria-label="Pause server carousel" aria-pressed="false"><span class="pause-mark">Ⅱ</span></button>
+  </div>
+  <div class="community-carousel" id="community-carousel">
+    <div class="community-track" id="community-track" aria-live="polite">
+      <article class="community-card community-loading"><div class="community-cover"></div><div class="community-card-info"><b>Fare communities</b><small>Loading servers…</small></div></article>
     </div>
-    <nav class="links" id="explore">
-      <a class="link active" href="commands.html"><span class="ic"><img src="assets/logo.png" alt=""></span><div><b>Commands</b><span>Browse the directory</span></div></a>
-      <a class="link" href="dashboard.html"><span class="ic"><img src="assets/logo.png" alt=""></span><div><b>Dashboard</b><span>Manage your servers</span></div></a>
-      <a class="link" href="studio.html"><span class="ic"><img src="assets/logo.png" alt=""></span><div><b>Studio</b><span>Build custom messages</span></div></a>
-      <a class="link" href="status.html"><span class="ic"><img src="assets/logo.png" alt=""></span><div><b>Status</b><span>Check service health</span></div></a>
-      <a class="link" href="vanity.html"><span class="ic"><img src="assets/logo.png" alt=""></span><div><b>Vanity</b><span>Rewards and setup</span></div></a>
-      <a class="link" href="#communities"><span class="ic"><img src="assets/logo.png" alt=""></span><div><b>Communities</b><span>Explore Fare servers</span></div></a>
-      <a class="link" href="guide.html"><span class="ic"><img src="assets/logo.png" alt=""></span><div><b>Help</b><span>Setup and support</span></div></a>
-    </nav>
-  </main>
+  </div>
+</section>
 
-
-  <section class="community-section" id="communities">
-    <div class="section-kicker">COMMUNITIES</div>
-    <h2>On Discord <span class="dim">/ with Fare</span></h2>
-    <div class="community-strip" id="community-strip"><div class="community-track"><div class="community-card"><div class="community-art">F</div><b>Fare communities</b><small>Loading servers…</small></div></div></div>
-    <div class="community-meta"><span><b id="community-members">—</b> members</span><span>·</span><span><b id="community-servers">—</b> servers</span></div>
-  </section>
-
-  <section>
-    <h2>Join to create <span class="dim">voice rooms</span></h2>
-    <p class="sub">Members join a lobby and get a room of their own. They can lock it, rename it or set a user limit.</p>
-    <div class="win">
-      <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span>fare · voice</span><span></span></div>
-      <div class="win-body">
-        <div class="row">Voice channels</div>
-        <div class="row on">Join to create</div>
-        <div class="row">alex's room <span class="green">0:00</span></div>
-        <div class="grid3">
-          <div class="tile">Lock</div><div class="tile">Unlock</div><div class="tile">Hide</div>
-          <div class="tile">Reveal</div><div class="tile">Disconnect</div><div class="tile">Claim</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Commands <span class="dim">at a glance</span></h2>
-    <p class="sub">A quick look at moderation and permissions in action.</p>
-    <div class="win">
-      <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span>fare · commands</span><span></span></div>
-      <div class="win-body">
-        <div class="row on">Moderation </div>
-        <div class="row">Permissions</div>
-        <div class="row">Anti-raid</div>
-        <div class="row"># staff-chat</div>
-        <div class="row">mod · ,ban @spammer</div>
-        <div class="row"><b style="color:var(--text)">Fare</b><span class="tag">APP</span></div>
-        <div class="chat">@spammer was banned for 7 days.</div>
-      </div>
-    </div>
-    <div class="mid"><a class="btn" href="commands.html">Browse all commands </a></div>
-  </section>
-
-  <section>
-    <h2>Inside <span class="dim">Fare</span></h2>
-    <div class="card">
-      <h3>Anti-raid</h3>
-      <p>Stop mass joins and bans before they spread. Choose which roles can run sensitive actions.</p>
-      <a class="more" href="commands.html">Security commands </a>
-    </div>
-    <div class="card">
-      <h3>Voice rooms</h3>
-      <p>Give every member a room in one click. Lock it, rename it, or pass it along.</p>
-      <a class="more" href="commands.html">Voice commands </a>
-    </div>
-    <div class="card">
+<section class="home-inside" id="features">
+  <div class="home-section-kicker">FEATURES</div>
+  <h2>Inside <span>/ Fare</span></h2>
+  <div class="inside-list">
+    <article class="inside-card">
+      <div class="inside-card-top"><span class="inside-icon">⬡</span><span class="inside-number">01</span></div>
+      <h3>Server security</h3>
+      <p>Protect your community with anti-nuke controls, whitelists, panic mode and automated moderation.</p>
+      <a href="commands.html?module=Security">Security commands <span>↗</span></a>
+    </article>
+    <article class="inside-card">
+      <div class="inside-card-top"><span class="inside-icon">⌁</span><span class="inside-number">02</span></div>
+      <h3>Voice channels</h3>
+      <p>Let members create a room when they join the lobby. Lock it, hide it, rename it or set a limit.</p>
+      <a href="commands.html?module=Voice%20Commands">Voice commands <span>↗</span></a>
+    </article>
+    <article class="inside-card">
+      <div class="inside-card-top"><span class="inside-icon">◉</span><span class="inside-number">03</span></div>
+      <h3>Studio</h3>
+      <p>Design custom messages and reusable embeds for welcome messages, announcements and updates.</p>
+      <a href="studio.html">Open Studio <span>↗</span></a>
+    </article>
+    <article class="inside-card">
+      <div class="inside-card-top"><span class="inside-icon">▤</span><span class="inside-number">04</span></div>
+      <h3>Tickets</h3>
+      <p>Give members a private way to contact your team and help staff manage support conversations.</p>
+      <a href="commands.html?module=Tickets">Set up tickets <span>↗</span></a>
+    </article>
+    <article class="inside-card">
+      <div class="inside-card-top"><span class="inside-icon">♫</span><span class="inside-number">05</span></div>
       <h3>Music</h3>
-      <p>Play tracks in voice chat with a shared queue everyone can add to.</p>
-      <a class="more" href="commands.html">Music commands </a>
+      <p>Listen together with playback controls, shared queues, filters and music history.</p>
+      <a href="commands.html?module=Music">Music commands <span>↗</span></a>
+    </article>
+    <article class="inside-card">
+      <div class="inside-card-top"><span class="inside-icon">✳</span><span class="inside-number">06</span></div>
+      <h3>Community tools</h3>
+      <p>Run giveaways, track invites, create reaction roles and keep members involved.</p>
+      <a href="commands.html?module=Giveaway">Explore community tools <span>↗</span></a>
+    </article>
+  </div>
+</section>
+
+<section class="home-voice">
+  <div class="showcase-symbol">♧</div>
+  <h2>Join to Create <span>Voice Channels</span></h2>
+  <p class="showcase-copy">Join the lobby to create your own room. Lock it, change its name or set a limit for your members.</p>
+  <div class="discord-window">
+    <div class="window-top"><span class="window-dots"><i></i><i></i><i></i></span><span>fare · voicemaster</span></div>
+    <div class="voice-window-main">
+      <div class="mock-kicker">⌄ &nbsp; VOICE CHANNELS</div>
+      <div class="mock-channel-heading"># &nbsp; panel</div>
+      <div class="join-create">◖)) &nbsp; Join to Create</div>
+      <div class="voice-room-line"><span>◖)) &nbsp; nova’s channel</span><small>0:04</small></div>
+      <div class="voice-member-line"><span>♙</span> nova</div>
     </div>
-  </section>
-
-
-  <section id="features">
-    <h2>Everything your <span class="dim">server needs</span></h2>
-    <p class="sub">A practical toolkit for everyday server management, community engagement and moderation.</p>
-    <div class="feature-grid">
-      <article class="card"><span class="feature-icon"><img src="assets/logo.png" alt=""></span><h3>Moderation</h3><p>Handle member and channel moderation with tools for bans, kicks, timeouts, message cleanup, role management and more.</p><a class="more" href="commands.html">Explore moderation </a></article>
-      <article class="card"><span class="feature-icon"><img src="assets/logo.png" alt=""></span><h3>Server security</h3><p>Configure anti-nuke protection, panic mode, automod rules and security controls to help protect your community.</p><a class="more" href="commands.html">Explore security </a></article>
-      <article class="card"><span class="feature-icon"><img src="assets/logo.png" alt=""></span><h3>Logging</h3><p>Set up server event logging and choose the channels and exclusions that fit your staff workflow.</p><a class="more" href="commands.html">Explore logging </a></article>
-      <article class="card"><span class="feature-icon"><img src="assets/logo.png" alt=""></span><h3>Tickets</h3><p>Give members a clear way to contact your team with ticket panels and ticket management tools.</p><a class="more" href="commands.html">Explore tickets </a></article>
-      <article class="card"><span class="feature-icon"><img src="assets/logo.png" alt=""></span><h3>Music</h3><p>Listen together with playback controls, queues, filters, history and shared music commands.</p><a class="more" href="commands.html">Explore music </a></article>
-      <article class="card"><span class="feature-icon"><img src="assets/logo.png" alt=""></span><h3>Community tools</h3><p>Run giveaways, track invites, create reaction roles, use autoresponders and keep members involved.</p><a class="more" href="commands.html">Explore community tools </a></article>
-      <article class="card"><span class="feature-icon"><img src="assets/logo.png" alt=""></span><h3>Custom embeds</h3><p>Create, edit, save and send reusable embeds for announcements, information and server updates.</p><a class="more" href="commands.html">Explore embed tools </a></article>
-      <article class="card"><span class="feature-icon"><img src="assets/logo.png" alt=""></span><h3>Profiles & activity</h3><p>Give members profile cards, social links and activity statistics within your Fare community.</p><a class="more" href="commands.html">Explore profiles </a></article>
-      <article class="card"><span class="feature-icon"><img src="assets/logo.png" alt=""></span><h3>AI & fun</h3><p>Add a little variety with AI chat and a broad collection of fun and interactive commands.</p><a class="more" href="commands.html">Explore all commands </a></article>
+    <div class="voice-controls">
+      <div class="mock-kicker">CHANNEL CONTROLS</div>
+      <div class="voice-control-grid">
+        <div><b>♙</b><span>Lock</span></div><div><b>♧</b><span>Unlock</span></div><div><b>◉</b><span>Hide</span></div>
+        <div><b>◎</b><span>Reveal</span></div><div><b>♙</b><span>Disconnect</span></div><div><b>♛</b><span>Claim</span></div>
+        <div><b>／</b><span>Rename</span></div><div><b>♧</b><span>Limit</span></div><div><b>ⓘ</b><span>Information</span></div>
+        <div><b>▤</b><span>Delete</span></div>
+      </div>
+      <p class="voice-state">Room ready · waiting for members</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="modules">
-    <h2>Explore Fare's <span class="dim">modules</span></h2>
-    <p class="sub">Find the tools you need, from everyday server tasks to community management. Open a module to see its available commands.</p>
-    <div class="module-grid">
-      <a class="module-card" href="commands.html?module=General"><span>01</span><div><h3>General</h3><p>Server information, member details, profiles, bot information and everyday utilities.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Security"><span>02</span><div><h3>Security</h3><p>Anti-nuke controls, whitelists, protection settings and panic mode.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Automod"><span>03</span><div><h3>Automod</h3><p>Configure automated moderation and blocked-word controls.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Moderation"><span>04</span><div><h3>Moderation</h3><p>Manage members, messages, roles, channels and moderation actions.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Embed%20System"><span>05</span><div><h3>Embed system</h3><p>Create, save, edit, import, export and send reusable embeds.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Utility"><span>06</span><div><h3>Utility</h3><p>Reaction roles and additional tools for managing server interactions.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Autoresponders"><span>07</span><div><h3>Autoresponders</h3><p>Set up automatic text replies and reaction responses.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Timer"><span>08</span><div><h3>Timer</h3><p>Start, pause, resume and end timers.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Giveaway"><span>09</span><div><h3>Giveaways</h3><p>Create and manage giveaways, pause them, end them or reroll winners.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Music"><span>10</span><div><h3>Music</h3><p>Playback, queues, filters, looping and shared listening controls.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Fun%20Commands"><span>11</span><div><h3>Fun commands</h3><p>Games, reactions, image tools, prompts and interactive commands.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Sticky"><span>12</span><div><h3>Sticky messages</h3><p>Create and manage messages that stay visible in selected channels.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Tickets"><span>13</span><div><h3>Tickets</h3><p>Set up ticket panels and manage member support conversations.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Logging"><span>14</span><div><h3>Logging</h3><p>Configure event logs, channels and logging exclusions.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Voice%20Commands"><span>15</span><div><h3>Voice commands</h3><p>Manage voice members, permissions, access and room controls.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Bot%20Settings"><span>16</span><div><h3>Bot settings</h3><p>Configure available server-level bot preferences and profile tools.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Invite%20Tracker"><span>17</span><div><h3>Invite tracker</h3><p>View invite activity, configure tracking and manage invite records.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=AI"><span>18</span><div><h3>AI</h3><p>Access Fare's AI chat command.</p></div><b></b></a>
-      <a class="module-card" href="commands.html?module=Premium"><span>19</span><div><h3>Premium</h3><p>View and manage the available Fare Premium commands.</p></div><b></b></a>
+<section class="home-music">
+  <div class="showcase-symbol">♫</div>
+  <h2>Music <span>Playback</span></h2>
+  <p class="showcase-copy">Bring music into your voice channel with shared playback, queue controls and a simple player.</p>
+  <div class="discord-window music-window">
+    <div class="window-top"><span class="window-dots"><i></i><i></i><i></i></span><span>fare · music</span></div>
+    <div class="music-chat">
+      <div class="mock-kicker"># &nbsp; MUSIC</div>
+      <p class="music-user">♙ &nbsp; member</p>
+      <p class="music-command">,play your favourite track</p>
+      <p class="music-response">Fare added the requested track to the queue.</p>
     </div>
-  </section>
-
-  <section id="setup">
-    <h2>Get started in <span class="dim">a few steps</span></h2>
-    <p class="sub">Bring Fare into your server and set up the tools your community actually needs.</p>
-    <div class="steps">
-      <article class="step"><span>01</span><div><h3>Invite Fare</h3><p>Add Fare to your Discord server using the invite button.</p></div></article>
-      <article class="step"><span>02</span><div><h3>Choose your tools</h3><p>Browse the command directory and find the modules you want to configure.</p></div></article>
-      <article class="step"><span>03</span><div><h3>Make it yours</h3><p>Set up channels, permissions and server features to match your community.</p></div></article>
-      <article class="step"><span>04</span><div><h3>Need a hand?</h3><p>Visit the support server for help, updates and community discussion.</p></div></article>
+    <div class="music-player">
+      <div class="mock-kicker">FARE / NOW PLAYING</div>
+      <div class="track-info"><div class="track-art">♫</div><div><b>Now playing</b><span>Shared music session</span></div></div>
+      <div class="track-progress"><span></span></div>
+      <div class="track-times"><span>0:00</span><span>—:—</span></div>
+      <div class="player-controls"><button aria-label="Previous track">|◀</button><button class="player-main" aria-label="Playback preview">Ⅱ</button><button aria-label="Next track">▶|</button></div>
+      <div class="queue-list"><div><span>Next in queue</span><b>Track two</b><i>▷</i></div><div><span>After that</span><b>Track three</b><i>▷</i></div></div>
     </div>
-    <div class="btns"><a class="btn light" href="https://discord.com/oauth2/authorize?client_id=1514506916993306744&amp;scope=bot+applications.commands&amp;permissions=8">+ Invite Fare</a><a class="btn" href="https://discord.gg/rgvaneUnDe">Join support </a></div>
-  </section>
+  </div>
+</section>
 
-  <section id="premium">
-    <h2>Unlock <span class="dim">Fare Premium</span></h2>
-    <p class="sub">Optional upgrades for members and servers that want more from Fare.</p>
-    <div class="premium-grid">
-      <article class="card"><span class="feature-icon"><img src="assets/logo.png" alt=""></span><h3>User Premium</h3><p>No Prefix, one bonus giveaway entry, a Premium Profile Badge and Priority Support.</p></article>
-      <article class="card"><span class="feature-icon"><img src="assets/logo.png" alt=""></span><h3>Server Premium</h3><p>Unlock server customization, a higher active giveaway limit and the Premium Music System for your server.</p></article>
+<section class="home-commands">
+  <div class="showcase-symbol">›_</div>
+  <h2>Commands that <span>just work.</span></h2>
+  <p class="showcase-copy">Explore how Fare handles moderation, server security and everyday community management.</p>
+  <div class="discord-window command-window">
+    <div class="window-top"><span class="window-dots"><i></i><i></i><i></i></span><span>fare · commands</span></div>
+    <div class="command-mock-body">
+      <div class="command-mock-tabs" role="tablist" aria-label="Command examples">
+        <button class="active" data-demo="moderation" role="tab" aria-selected="true">⚒ &nbsp; Moderation <span>›</span></button>
+        <button data-demo="security" role="tab" aria-selected="false">◇ &nbsp; Security <span>›</span></button>
+        <button data-demo="music" role="tab" aria-selected="false">♫ &nbsp; Music <span>›</span></button>
+      </div>
+      <div class="command-accent"></div>
     </div>
-    <p class="premium-note">Server Premium can be activated by the server owner. For current availability and purchase details, visit the support server.</p>
-    <a class="btn" href="https://discord.gg/rgvaneUnDe">Ask about Premium </a>
-  </section>
+    <div class="command-chat">
+      <div class="mock-kicker"># &nbsp; STAFF-CHAT</div>
+      <p class="command-author">♙ &nbsp; moderator</p>
+      <p class="command-text" id="command-example">,purge 20</p>
+      <div class="command-bot"><img src="assets/logo.png" alt=""><span>Fare</span><small>APP</small></div>
+      <p class="command-result" id="command-result">Moderation command example</p>
+    </div>
+  </div>
+  <div class="home-command-cta"><a href="commands.html">Browse all commands <span>›</span></a></div>
+</section>
+</main>
 
-  <section id="faq">
-    <h2>Frequently asked <span class="dim">questions</span></h2>
-    <details class="faq"><summary>How do I invite Fare?</summary><p>Use the Invite Fare button and select the Discord server where you have permission to add bots.</p></details>
-    <details class="faq"><summary>Where can I find the commands?</summary><p>Open the Commands page to search the command directory or filter it by module.</p></details>
-    <details class="faq"><summary>How do I get support?</summary><p>Join the Fare support server and use the available support channels to ask for help.</p></details>
-    <details class="faq"><summary>Does Fare have Premium?</summary><p>Yes. Fare has User Premium and Server Premium. Their available benefits are described above; contact the support server for current details.</p></details>
-    <details class="faq"><summary>Is the dashboard available?</summary><p>The dashboard page is currently a placeholder. Server settings should be managed through Fare's available commands until a working dashboard sign-in and backend are provided.</p></details>
-  </section>
-
-  <footer>
-    <span>Fare</span>
-    <a href="commands.html">Command directory</a>
-    <a href="guide.html">Getting started</a>
-    <a href="premium.html">Premium</a>
-    <a href="support.html">Support</a>
-    <a href="faq.html">FAQ</a>
-    <a href="status.html">Status</a>
-    <a href="https://discord.gg/rgvaneUnDe">Support server</a>
-    <a href="#faq">FAQ</a>
-    <a href="https://discord.gg/rgvaneUnDe">Contact</a>
-    <span>© 2026</span>
-  </footer>
+<footer class="home-footer">
+  <div class="footer-brand"><img src="assets/logo.png" alt=""><span>FARE</span></div>
+  <div class="footer-links">
+    <div><b>Bot</b><a href="https://discord.com/oauth2/authorize?client_id=1514506916993306744&amp;scope=bot+applications.commands&amp;permissions=8">Invite</a><a href="commands.html">Commands</a><a href="status.html">Status</a><a href="studio.html">Studio</a><a href="vanity.html">Vanity</a><a href="guide.html">Documentation</a><a href="https://discord.gg/rgvaneUnDe">Support server</a></div>
+    <div><b>More</b><a href="dashboard.html">Dashboard</a><a href="premium.html">Premium</a><a href="faq.html">FAQ</a><a href="support.html">Contact</a></div>
+  </div>
+  <p class="footer-copy">© 2026 Fare. All rights reserved.</p>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+</footer>
 </div>
+
 <script src="script.js"></script>
 <script>
-(()=> {
- const api="https://avic-bot-production.up.railway.app/api/servers";
- const strip=document.getElementById("community-strip");
- const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
- fetch(api,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{
-  if(!d.success||!Array.isArray(d.servers))throw Error();
-  const servers=d.servers, members=servers.reduce((n,s)=>n+Number(s.members||0),0);
-  document.getElementById("community-members").textContent=members.toLocaleString();
-  document.getElementById("community-servers").textContent=servers.length.toLocaleString();
-  const cards=servers.map(s=>'<article class="community-card"><img src="'+esc(s.icon||"assets/logo.png")+'" alt="" loading="lazy"><b>'+esc(s.name||"Discord community")+'</b><small>'+Number(s.members||0).toLocaleString()+' members</small></article>').join("");
-  strip.innerHTML='<div class="community-track">'+cards+cards+'</div>';
-  strip.querySelectorAll(".community-card:nth-child(n + "+(servers.length+1)+")").forEach(card=>card.setAttribute("aria-hidden","true"));
- }).catch(()=>{});
+(() => {
+  const api = "https://avic-bot-production.up.railway.app/api/servers";
+  const track = document.getElementById("community-track");
+  const carousel = document.getElementById("community-carousel");
+  const toggle = document.getElementById("community-toggle");
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safeUrl = s => /^https:\/\//i.test(String(s || "")) ? esc(s) : "assets/logo.png";
+  const setMotion = paused => {
+    carousel.classList.toggle("is-paused", paused);
+    toggle.setAttribute("aria-pressed", String(paused));
+    toggle.setAttribute("aria-label", paused ? "Play server carousel" : "Pause server carousel");
+    toggle.innerHTML = paused ? '<span class="play-mark">▶</span>' : '<span class="pause-mark">Ⅱ</span>';
+  };
+  toggle.addEventListener("click", () => setMotion(!carousel.classList.contains("is-paused")));
+  document.querySelector(".back-to-top").addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+
+  fetch(api, {cache:"no-store"})
+    .then(r => { if (!r.ok) throw new Error("API " + r.status); return r.json(); })
+    .then(data => {
+      if (!data.success || !Array.isArray(data.servers)) throw new Error("Invalid server data");
+      const servers = data.servers;
+      const totalMembers = servers.reduce((sum, server) => sum + Number(server.members || 0), 0);
+      document.getElementById("community-members").textContent = totalMembers.toLocaleString();
+      document.getElementById("community-servers").textContent = servers.length.toLocaleString();
+      if (!servers.length) {
+        track.innerHTML = '<article class="community-card community-loading"><div class="community-cover"></div><div class="community-card-info"><b>No servers yet</b><small>Fare communities will appear here.</small></div></article>';
+        return;
+      }
+      const makeCard = server => {
+        const icon = safeUrl(server.icon);
+        const name = esc(server.name || "Discord community");
+        const members = Number(server.members || 0).toLocaleString();
+        return '<article class="community-card"><div class="community-cover"><img class="cover-backdrop" src="' + icon + '" alt="" loading="lazy"><img class="server-avatar" src="' + icon + '" alt="" loading="lazy"></div><div class="community-card-info"><b>' + name + '</b><small>' + members + ' members</small></div></article>';
+      };
+      const cards = servers.map(makeCard).join("");
+      track.innerHTML = cards + cards;
+      track.lastElementChild.parentElement.querySelectorAll(".community-card:nth-child(n + " + (servers.length + 1) + ")").forEach(card => card.setAttribute("aria-hidden","true"));
+      const duration = Math.max(54, Math.min(120, servers.length * 3.6));
+      track.style.setProperty("--scroll-duration", duration + "s");
+    })
+    .catch(() => {
+      track.innerHTML = '<article class="community-card community-loading"><div class="community-cover"></div><div class="community-card-info"><b>Communities unavailable</b><small>Fare’s live server list could not load.</small></div></article>';
+      document.getElementById("community-members").textContent = "—";
+      document.getElementById("community-servers").textContent = "—";
+    });
+
+  const examples = {
+    moderation: [",purge 20", "Moderation command example"],
+    security: [",panicmode", "Server security command example"],
+    music: [",play your favourite track", "Music command example"]
+  };
+  document.querySelectorAll("[data-demo]").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll("[data-demo]").forEach(item => {
+        const active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+      const example = examples[button.dataset.demo];
+      document.getElementById("command-example").textContent = example[0];
+      document.getElementById("command-result").textContent = example[1];
+    });
+  });
 })();
 </script>
-
 </body>
 </html>
