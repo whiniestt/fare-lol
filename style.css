@@ -76,3 +76,22 @@ footer span:last-child{margin-left:auto}
 .cmd small{font-weight:400;color:var(--muted)}
 .subs{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 18px}
 .subs code{font:400 13px var(--mono);padding:6px 10px;border-radius:8px;background:var(--surface-2);color:var(--muted)}
+
+
+/* Expanded landing-page sections — existing visual language preserved */
+.feature-grid,.premium-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.feature-grid .card,.premium-grid .card{margin:0;min-width:0}
+.feature-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--text);font-size:20px}
+.steps{display:grid;gap:10px;margin:28px 0}
+.step{display:flex;gap:18px;align-items:flex-start;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.step>span{font:500 13px var(--mono);color:var(--dim);padding-top:4px}
+.step h3{font:600 17px var(--sans);margin-bottom:4px}
+.step p,.premium-note{font:400 14px var(--sans);color:var(--muted)}
+.premium-note{margin:18px 0}
+.faq{margin-top:10px;padding:0 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.faq summary{padding:17px 0;cursor:pointer;list-style:none;font:500 15px var(--sans)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--muted)}
+.faq[open] summary::after{content:"−"}
+.faq p{padding:0 0 18px;font:400 14px var(--sans);color:var(--muted)}
+@media(max-width:560px){.feature-grid,.premium-grid{grid-template-columns:1fr}.feature-grid .card{padding:20px}}
