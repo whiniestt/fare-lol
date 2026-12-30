@@ -48,9 +48,14 @@ if (list) {
   const count = document.querySelector('[data-count]');
   const search = document.querySelector('[data-search]');
   const select = document.querySelector('[data-cat]');
-  let cat = 'all', q = '';
+  const requestedModule = new URLSearchParams(window.location.search).get('module');
+  let cat = groups.some(g => g.name.toLowerCase() === (requestedModule || '').toLowerCase())
+    ? groups.find(g => g.name.toLowerCase() === requestedModule.toLowerCase()).name
+    : 'all';
+  let q = '';
 
   select.innerHTML = '<option value="all">All modules</option>' + groups.map(g => `<option value="${g.name}">${g.name}</option>`).join('');
+  select.value = cat;
 
   function row(c) {
     if (!c.subs.length) return `<div class="cmd"><span class="cmd-name">${prefix}${c.parent}</span></div>`;
