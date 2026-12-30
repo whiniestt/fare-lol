@@ -29,13 +29,13 @@
   </header>
 
   <main>
-    <div class="badge"><img src="assets/logo.png" alt="Fare"></div>
-    <h1 style="margin-top:20px">Commands</h1>
-    <p class="sub">Search and browse every command Fare offers.</p>
-    <p class="sub" data-count></p>
-    <div class="seg" data-command-mode><button class="on" type="button" data-mode="prefix">Prefix commands</button><button type="button" data-mode="slash">Slash commands</button></div>
-    <input class="field" data-search type="search" placeholder="Search commands" aria-label="Search commands">
-    <select class="field" data-cat aria-label="Category"></select>
+    <div class="eyebrow"><img src="assets/logo.png" alt="">FARE / COMMAND DIRECTORY</div>
+    <h1>Find your <span class="dim">command.</span></h1>
+    <p class="sub">Search Fare's available commands, switch between prefix and slash, and open a command group to explore its subcommands.</p>
+    <div class="command-intro"><span>COMMANDS</span><strong data-count>Loading directory</strong></div>
+    <div class="seg command-mode" data-command-mode><button class="on" type="button" data-mode="prefix">Prefix commands</button><button type="button" data-mode="slash">Slash commands</button></div>
+    <label class="command-search"><span>SEARCH</span><input class="field" data-search type="search" placeholder="Search by command name…" aria-label="Search commands"></label>
+    <label class="command-category"><span>MODULE</span><select class="field" data-cat aria-label="Category"></select></label>
     <div data-command-list></div>
   </main>
 
