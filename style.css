@@ -139,3 +139,25 @@ footer span:last-child{margin-left:auto}
 .metric strong{display:block;margin-top:8px;font:600 20px var(--sans);overflow-wrap:anywhere}
 .status-footnote{margin:24px 0;color:var(--muted);font:400 12px var(--mono)}
 @media(max-width:560px){.status-grid{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.status-overview{align-items:flex-start;flex-wrap:wrap}.status-overview time{width:100%;text-align:left;padding-left:25px}}
+
+/* Live server directory */
+.servers-page{padding-top:52px}
+.server-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px}
+.server-summary>div,.server-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.server-summary span{display:block;color:var(--muted);font-size:12px}
+.server-summary strong{display:block;font:600 26px var(--sans);margin-top:6px}
+.server-controls{display:grid;grid-template-columns:1fr 220px;gap:12px;margin-top:24px}
+.server-controls .field{width:100%;margin:0}
+.server-result{color:var(--muted);font-size:12px;margin:22px 0 12px}
+.server-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.server-card{display:flex;align-items:center;gap:14px;min-width:0}
+.server-card>img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--surface-2);flex:none}
+.server-card-info{min-width:0}
+.server-card h2{font:500 15px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.server-card p{font-size:12px;color:var(--muted);margin-top:4px}
+.server-pagination{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:24px}
+.server-pagination span{font-size:12px;color:var(--muted)}
+.server-pagination .btn{padding:10px 16px;font-size:13px}
+.server-pagination button:disabled{opacity:.35;cursor:not-allowed}
+.server-empty{grid-column:1/-1;padding:36px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+@media(max-width:560px){.server-controls,.server-grid{grid-template-columns:1fr}.server-summary{grid-template-columns:1fr 1fr}.server-card{padding:14px}}
