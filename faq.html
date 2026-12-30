@@ -1,60 +1,24 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FAQ · Fare</title>
-<meta name="description" content="Answers to common questions about Fare, commands, setup, Premium and support.">
-<link rel="icon" href="assets/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="wrap">
-<header class="topbar">
-<a href="index.html" aria-label="Home"><img class="logo" src="assets/logo.png" alt="Fare"></a>
-<button class="pill" data-menu-toggle aria-expanded="false">FAQ </button>
-<button class="icon-btn" data-menu-toggle aria-label="Open menu">Menu</button>
-<nav class="menu" data-menu>
-<a href="index.html">Home<small>Back to landing</small></a>
-<a href="commands.html">Commands<small>Browse the directory</small></a>
-<a href="guide.html">Getting started<small>Setup and help</small></a>
-<a href="premium.html">Premium<small>Plans and benefits</small></a>
-<a href="support.html">Support<small>Get help with Fare</small></a>
-<a href="faq.html">FAQ<small>Common questions</small></a>
-<a href="dashboard.html">Dashboard<small>Dashboard availability</small></a>
-</nav>
-</header>
-
-<main>
-<div class="badge"><img src="assets/logo.png" alt="Fare"></div>
-<h1 style="margin-top:20px">Questions, <span class="dim">answered.</span></h1>
-<p class="sub">Quick answers about inviting Fare, using commands, configuring features and getting support.</p>
-</main>
-<section>
-<h2>Getting <span class="dim">started</span></h2>
-<details class="faq"><summary>How do I invite Fare?</summary><p>Use the Invite Fare button on the homepage and select a Discord server where you have permission to add bots.</p></details>
-<details class="faq"><summary>What is Fare's command prefix?</summary><p>Fare's text-command prefix is a comma. Open the command directory to search available commands and subcommands.</p></details>
-<details class="faq"><summary>Where can I find setup instructions?</summary><p>Visit the Getting Started page for a walkthrough of the main modules and setup considerations.</p></details>
-</section>
-<section>
-<h2>Features & <span class="dim">access</span></h2>
-<details class="faq"><summary>Does Fare have moderation and security tools?</summary><p>The command directory includes moderation, automod, anti-nuke and logging modules. Check the available commands and configure permissions carefully.</p></details>
-<details class="faq"><summary>Why isn't a command working?</summary><p>Check the command spelling, Fare's permissions, your role permissions and whether the feature needs setup or Premium access.</p></details>
-<details class="faq"><summary>How does Fare Premium work?</summary><p>User Premium includes No Prefix, one bonus giveaway entry, a Premium Profile Badge and Priority Support. Server Premium includes server customization, a higher active giveaway limit and the Premium Music System. See the Premium page for details.</p></details>
-<details class="faq"><summary>Is the web dashboard working?</summary><p>Not yet. The dashboard currently has no Discord authentication backend. Manage Fare through Discord commands for now.</p></details>
-</section>
-<section>
-<h2>Still need <span class="dim">help?</span></h2>
-<p class="sub">Join the official support server for help, bug reports and suggestions.</p>
-<a class="btn light" style="margin-top:22px" href="https://discord.gg/rgvaneUnDe">Contact Fare support </a>
-</section>
-<footer>
-<span>Fare</span><a href="index.html">Home</a><a href="commands.html">Commands</a><a href="guide.html">Getting started</a><a href="premium.html">Premium</a><a href="faq.html">FAQ</a><a href="https://discord.gg/rgvaneUnDe">Support server</a><span>© 2026</span>
-</footer>
-</div>
-<script src="script.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FAQ · Fare</title><meta name="description" content="Answers to common questions about Fare."><link rel="icon" href="assets/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap"><header class="topbar"><a href="index.html" aria-label="Home"><img class="logo" src="assets/logo.png" alt="Fare"></a><button class="pill" data-menu-toggle aria-expanded="false">FAQ</button><button class="icon-btn" data-menu-toggle aria-label="Open menu">Menu</button><nav class="menu" data-menu><a href="index.html">Home<small>Back to landing</small></a><a href="commands.html">Commands<small>Browse the directory</small></a><a href="servers.html">Servers<small>Explore communities</small></a><a href="status.html">Status<small>Live service health</small></a><a href="guide.html">Guides<small>Setup and walkthroughs</small></a><a href="premium.html">Premium<small>Plans and benefits</small></a><a href="support.html">Support<small>Get help with Fare</small></a><a href="dashboard.html">Dashboard<small>Dashboard availability</small></a></nav></header>
+<main><div class="eyebrow"><img src="assets/logo.png" alt="">FARE / HELP CENTER</div><h1>Questions, <span class="dim">answered.</span></h1><p class="sub">A quick reference for setup, commands, server features and Premium.</p>
+<label class="faq-search"><span>SEARCH HELP ARTICLES</span><input class="field" id="faq-search" type="search" placeholder="Search a question…" aria-label="Search FAQ"></label>
+<div class="faq-filters" role="group" aria-label="FAQ categories"><button class="on" data-faq-filter="all">All topics</button><button data-faq-filter="Getting started">Getting started</button><button data-faq-filter="Features">Features</button><button data-faq-filter="Premium">Premium</button><button data-faq-filter="Dashboard">Dashboard</button></div>
+<div class="faq-results" id="faq-results"></div>
+<p class="faq-empty" id="faq-empty" hidden>No matching answers. Try a different search.</p>
+<div class="faq-contact"><span>STILL STUCK?</span><h2>Talk to the <span class="dim">Fare team.</span></h2><p class="sub">Join the support server for setup help, bug reports and suggestions.</p><a class="btn light" style="margin-top:20px" href="https://discord.gg/rgvaneUnDe">Open support server</a></div>
+</main><footer><span>Fare</span><a href="index.html">Home</a><a href="commands.html">Commands</a><a href="guide.html">Guides</a><a href="premium.html">Premium</a><a href="status.html">Status</a><a href="https://discord.gg/rgvaneUnDe">Support</a><span>© 2026</span></footer></div><script src="script.js"></script>
+<script>
+(()=>{const data=[
+["Getting started","How do I invite Fare?","Use the Invite Fare button and select a Discord server where you have permission to add bots."],
+["Getting started","What is Fare's command prefix?","Fare's text-command prefix is a comma. User Premium includes No Prefix."],
+["Getting started","Where can I find setup instructions?","Visit the Getting Started guide for setup considerations and walkthroughs of Fare's main modules."],
+["Features","Does Fare include moderation and security tools?","Yes. Fare's command directory includes moderation, automod, anti-nuke and logging modules. Configure permissions carefully."],
+["Features","Why isn't a command working?","Check the command spelling, Fare's Discord permissions, your role permissions and whether the feature needs setup or Premium access."],
+["Features","How do I create private voice rooms?","Use Fare's VoiceMaster tools. Configure a join-to-create lobby and review the room-management commands in the directory."],
+["Premium","What does User Premium include?","No Prefix, +1 Bonus Giveaway Entry, Premium Profile Badge and Priority Support."],
+["Premium","What does Server Premium include?","Server customization including ,customize; an active giveaway limit increased from 10 to 25; and the Premium Music System."],
+["Premium","Who can activate Server Premium?","Only the server owner can activate or purchase Server Premium."],
+["Dashboard","Is the web dashboard working?","Not yet. The website does not have a Discord authentication backend connected. Manage Fare through its Discord commands for now."]
+];const root=document.getElementById("faq-results"),input=document.getElementById("faq-search"),empty=document.getElementById("faq-empty"),buttons=[...document.querySelectorAll("[data-faq-filter]")];let filter="all";const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));function render(){const q=input.value.trim().toLowerCase();const rows=data.filter(x=>(filter==="all"||x[0]===filter)&&(!q||x.join(" ").toLowerCase().includes(q)));root.innerHTML=rows.map(x=>'<details class="faq"><summary>'+esc(x[1])+'</summary><p>'+esc(x[2])+'</p></details>').join("");empty.hidden=rows.length>0}buttons.forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.faqFilter;buttons.forEach(x=>x.classList.toggle("on",x===b));render()}));input.addEventListener("input",render);render()})();
+</script></body></html>
