@@ -1,6 +1,6 @@
 Fare website (static, multi-page)
 
-Pages: index.html, commands.html, dashboard.html
+Pages: index.html, commands.html, guide.html, dashboard.html
 Styles: style.css
 Behavior and command list: script.js (edit the modules list)
 Images: assets/logo.png (icon), assets/banner.png (home banner)
