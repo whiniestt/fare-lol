@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status · Fare</title>
+<meta name="description" content="Live operational status for Fare Discord bot and its services.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a href="index.html" aria-label="Home"><img class="logo" src="assets/logo.png" alt=""></a>
+    <button class="pill" data-menu-toggle aria-expanded="false">Status</button>
+    <button class="icon-btn" data-menu-toggle aria-label="Open menu">Menu</button>
+    <nav class="menu" data-menu>
+      <a href="index.html">Home<small>Back to landing</small></a>
+      <a href="commands.html">Commands<small>Browse the directory</small></a>
+      <a href="guide.html">Getting started<small>Setup and help</small></a>
+      <a href="premium.html">Premium<small>Plans and benefits</small></a>
+      <a href="support.html">Support<small>Get help with Fare</small></a>
+      <a href="faq.html">FAQ<small>Common questions</small></a>
+      <a href="status.html">Status<small>Live service health</small></a>
+      <a href="dashboard.html">Dashboard<small>Dashboard availability</small></a>
+    </nav>
+  </header>
+
+  <main class="status-page">
+    <div class="eyebrow"><img src="assets/logo.png" alt="">FARE / SYSTEM STATUS</div>
+    <h1>Service <span class="dim">status.</span></h1>
+    <p class="sub">Live health checks from Fare's bot service. This page refreshes automatically.</p>
+
+    <div class="status-overview" id="overall-card" data-state="checking">
+      <span class="status-indicator"></span>
+      <div><strong id="overall-label">Checking services</strong><small id="overall-detail">Connecting to Fare health API</small></div>
+      <time id="last-checked">Waiting for first check</time>
+    </div>
+
+    <section class="status-section">
+      <h2>Current <span class="dim">systems</span></h2>
+      <div class="status-grid">
+        <article class="status-card" id="service-bot" data-state="checking"><div><h3>Fare bot</h3><span class="service-state">Checking</span></div><p>Bot process and Discord client readiness.</p></article>
+        <article class="status-card" id="service-gateway" data-state="checking"><div><h3>Discord gateway</h3><span class="service-state">Checking</span></div><p>Connection to Discord and gateway latency.</p></article>
+        <article class="status-card" id="service-database" data-state="checking"><div><h3>Database</h3><span class="service-state">Checking</span></div><p>Database availability probe.</p></article>
+        <article class="status-card" id="service-api" data-state="checking"><div><h3>Health API</h3><span class="service-state">Checking</span></div><p>Endpoint used to report live service health.</p></article>
+        <article class="status-card" id="service-protection" data-state="checking"><div><h3>Protection module</h3><span class="service-state">Checking</span></div><p>Anti-nuke module load state.</p></article>
+      </div>
+    </section>
+
+    <section class="status-section">
+      <h2>Live <span class="dim">metrics</span></h2>
+      <div class="metric-grid">
+        <div class="metric"><span>Uptime</span><strong id="metric-uptime">—</strong></div>
+        <div class="metric"><span>Gateway ping</span><strong id="metric-ping">—</strong></div>
+        <div class="metric"><span>Servers</span><strong id="metric-servers">—</strong></div>
+        <div class="metric"><span>Users</span><strong id="metric-users">—</strong></div>
+        <div class="metric"><span>Commands loaded</span><strong id="metric-commands">—</strong></div>
+        <div class="metric"><span>Memory used</span><strong id="metric-memory">—</strong></div>
+      </div>
+    </section>
+
+    <p class="status-footnote" id="status-note">Checks run automatically every 30 seconds. Historical incident data is not currently collected.</p>
+    <div class="btns"><a class="btn" href="https://discord.gg/rgvaneUnDe">Fare support server</a><a class="btn" href="index.html">Back to Fare</a></div>
+  </main>
+
+  <footer>
+    <span>Fare</span>
+    <a href="commands.html">Commands</a>
+    <a href="guide.html">Getting started</a>
+    <a href="premium.html">Premium</a>
+    <a href="support.html">Support</a>
+    <a href="faq.html">FAQ</a>
+    <a href="status.html">Status</a>
+    <span>© 2026</span>
+  </footer>
+</div>
+<script src="script.js"></script>
+<script>
+(() => {
+  const API = 'https://avic-bot-production.up.railway.app/health';
+  const $ = id => document.getElementById(id);
+  const setService = (id, state, label) => {
+    const card = $(id);
+    card.dataset.state = state;
+    card.querySelector('.service-state').textContent = label;
+  };
+  const fmtDuration = seconds => {
+    if (!Number.isFinite(seconds) || seconds < 0) return '—';
+    const d = Math.floor(seconds / 86400);
+    const h = Math.floor((seconds % 86400) / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    return d ? `${d}d ${h}h ${m}m` : h ? `${h}h ${m}m` : `${m}m`;
+  };
+  const fmtBytes = bytes => {
+    if (!Number.isFinite(bytes) || bytes < 0) return '—';
+    return bytes >= 1024 ** 3 ? (bytes / 1024 ** 3).toFixed(2) + ' GB' : (bytes / 1024 ** 2).toFixed(0) + ' MB';
+  };
+  const setOverall = (state, title, detail) => {
+    $('overall-card').dataset.state = state;
+    $('overall-label').textContent = title;
+    $('overall-detail').textContent = detail;
+  };
+  async function refresh() {
+    try {
+      const response = await fetch(API, { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+      const data = await response.json();
+      if (!data || !data.bot || !data.gateway) throw new Error('Invalid health response');
+
+      const botOk = !!data.bot.ready;
+      const gatewayOk = !!data.gateway.connected;
+      const databaseOk = !!data.database?.operational;
+      const apiOk = !!data.api?.operational && response.status !== 500;
+      const protectionOk = !!data.protection?.antinukeModuleLoaded;
+
+      setService('service-bot', botOk ? 'operational' : 'outage', botOk ? 'Operational' : 'Unavailable');
+      setService('service-gateway', gatewayOk ? 'operational' : 'outage', gatewayOk ? 'Connected' : 'Disconnected');
+      setService('service-database', databaseOk ? 'operational' : 'outage', databaseOk ? 'Operational' : 'Unavailable');
+      setService('service-api', apiOk ? 'operational' : 'outage', apiOk ? 'Operational' : 'Unavailable');
+      setService('service-protection', protectionOk ? 'operational' : 'degraded', protectionOk ? 'Loaded' : 'Not loaded');
+
+      const overall = !!data.overall && response.ok;
+      const degraded = botOk && gatewayOk && databaseOk && apiOk;
+      setOverall(overall ? 'operational' : degraded ? 'degraded' : 'outage',
+        overall ? 'All systems operational' : degraded ? 'Some systems need attention' : 'Service disruption detected',
+        overall ? 'Fare is reporting healthy service.' : 'One or more health checks are not passing.');
+      $('metric-uptime').textContent = fmtDuration(data.bot.uptimeSeconds);
+      $('metric-ping').textContent = Number.isFinite(data.gateway.pingMs) ? Math.round(data.gateway.pingMs) + ' ms' : '—';
+      $('metric-servers').textContent = Number.isFinite(data.bot.servers) ? data.bot.servers.toLocaleString() : '—';
+      $('metric-users').textContent = Number.isFinite(data.bot.users) ? data.bot.users.toLocaleString() : '—';
+      $('metric-commands').textContent = Number.isFinite(data.bot.commands) ? data.bot.commands.toLocaleString() : '—';
+      $('metric-memory').textContent = fmtBytes(data.bot.memory?.rssBytes);
+      $('last-checked').textContent = 'Updated ' + new Date(data.checkedAt || Date.now()).toLocaleTimeString();
+      $('status-note').textContent = 'Automatically refreshed every 30 seconds. Historical incident data is not currently collected.';
+    } catch (error) {
+      setOverall('outage', 'Unable to reach Fare', 'The health API did not respond. The bot may be offline or the API may be unreachable.');
+      ['service-bot','service-gateway','service-database','service-api','service-protection'].forEach(id => setService(id, 'unknown', 'No data'));
+      $('last-checked').textContent = 'Check failed at ' + new Date().toLocaleTimeString();
+      $('status-note').textContent = 'Live metrics are unavailable until the health API responds. The page will retry automatically.';
+    }
+  }
+  refresh();
+  setInterval(refresh, 30000);
+})();
+</script>
+</body>
+</html>
