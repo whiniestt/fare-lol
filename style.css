@@ -105,3 +105,7 @@ footer span:last-child{margin-left:auto}
 .module-card p{font:400 13px var(--sans);color:var(--muted);line-height:1.55}
 .module-card>b{font:400 16px var(--mono);color:var(--dim)}
 @media(max-width:560px){.module-grid{grid-template-columns:1fr}}
+
+
+.plain-list{margin:16px 0 0 18px;color:var(--muted);font:400 14px var(--sans);line-height:1.8}
+.plain-list li{padding-left:4px;margin:5px 0}
