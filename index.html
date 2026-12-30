@@ -21,7 +21,6 @@
     <nav class="menu" data-menu>
       <a href="index.html">Home<small>Back to landing</small></a>
       <a href="commands.html">Commands<small>Browse the directory</small></a>
-      <a href="servers.html">Servers<small>Explore Fare communities</small></a>
       <a href="guide.html">Getting started<small>Setup and help</small></a>
       <a href="premium.html">Premium<small>Plans and benefits</small></a>
       <a href="support.html">Support<small>Get help with Fare</small></a>
@@ -45,7 +44,7 @@
       <a class="link" href="studio.html"><span class="ic"><img src="assets/logo.png" alt=""></span><div><b>Studio</b><span>Build custom messages</span></div></a>
       <a class="link" href="status.html"><span class="ic"><img src="assets/logo.png" alt=""></span><div><b>Status</b><span>Check service health</span></div></a>
       <a class="link" href="vanity.html"><span class="ic"><img src="assets/logo.png" alt=""></span><div><b>Vanity</b><span>Rewards and setup</span></div></a>
-      <a class="link" href="servers.html"><span class="ic"><img src="assets/logo.png" alt=""></span><div><b>Communities</b><span>Explore Fare servers</span></div></a>
+      <a class="link" href="#communities"><span class="ic"><img src="assets/logo.png" alt=""></span><div><b>Communities</b><span>Explore Fare servers</span></div></a>
       <a class="link" href="guide.html"><span class="ic"><img src="assets/logo.png" alt=""></span><div><b>Help</b><span>Setup and support</span></div></a>
     </nav>
   </main>
@@ -54,8 +53,8 @@
   <section class="community-section" id="communities">
     <div class="section-kicker">COMMUNITIES</div>
     <h2>On Discord <span class="dim">/ with Fare</span></h2>
-    <div class="community-meta"><span><b id="community-members">—</b> members</span><span>·</span><span><b id="community-servers">—</b> servers</span><a href="servers.html">Explore all ↗</a></div>
-    <div class="community-strip" id="community-strip"><a class="community-card" href="servers.html"><div class="community-art">F</div><b>Discover Fare communities</b><small>Browse servers using Fare</small></a></div>
+    <div class="community-meta"><span><b id="community-members">—</b> members</span><span>·</span><span><b id="community-servers">—</b> servers</span></div>
+    <div class="community-strip" id="community-strip"><div class="community-card"><div class="community-art">F</div><b>Fare communities</b><small>Loading servers…</small></div></div><b>Discover Fare communities</b><small>Browse servers using Fare</small></a></div>
   </section>
 
   <section>
@@ -212,7 +211,7 @@
   const servers=d.servers, members=servers.reduce((n,s)=>n+Number(s.members||0),0);
   document.getElementById("community-members").textContent=members.toLocaleString();
   document.getElementById("community-servers").textContent=servers.length.toLocaleString();
-  strip.innerHTML=servers.slice(0,8).map(s=>'<a class="community-card" href="servers.html"><img src="'+esc(s.icon||"assets/logo.png")+'" alt="" loading="lazy"><b>'+esc(s.name||"Discord community")+'</b><small>'+Number(s.members||0).toLocaleString()+' members</small></a>').join("");
+  strip.innerHTML=servers.map(s=>'<article class="community-card"><img src="'+esc(s.icon||"assets/logo.png")+'" alt="" loading="lazy"><b>'+esc(s.name||"Discord community")+'</b><small>'+Number(s.members||0).toLocaleString()+' members</small></article>').join("");
  }).catch(()=>{});
 })();
 </script>
