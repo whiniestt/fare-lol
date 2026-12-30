@@ -53,8 +53,8 @@
   <section class="community-section" id="communities">
     <div class="section-kicker">COMMUNITIES</div>
     <h2>On Discord <span class="dim">/ with Fare</span></h2>
+    <div class="community-strip" id="community-strip"><div class="community-track"><div class="community-card"><div class="community-art">F</div><b>Fare communities</b><small>Loading servers…</small></div></div></div>
     <div class="community-meta"><span><b id="community-members">—</b> members</span><span>·</span><span><b id="community-servers">—</b> servers</span></div>
-    <div class="community-strip" id="community-strip"><div class="community-card"><div class="community-art">F</div><b>Fare communities</b><small>Loading servers…</small></div></div>
   </section>
 
   <section>
@@ -211,7 +211,9 @@
   const servers=d.servers, members=servers.reduce((n,s)=>n+Number(s.members||0),0);
   document.getElementById("community-members").textContent=members.toLocaleString();
   document.getElementById("community-servers").textContent=servers.length.toLocaleString();
-  strip.innerHTML=servers.map(s=>'<article class="community-card"><img src="'+esc(s.icon||"assets/logo.png")+'" alt="" loading="lazy"><b>'+esc(s.name||"Discord community")+'</b><small>'+Number(s.members||0).toLocaleString()+' members</small></article>').join("");
+  const cards=servers.map(s=>'<article class="community-card"><img src="'+esc(s.icon||"assets/logo.png")+'" alt="" loading="lazy"><b>'+esc(s.name||"Discord community")+'</b><small>'+Number(s.members||0).toLocaleString()+' members</small></article>').join("");
+  strip.innerHTML='<div class="community-track">'+cards+cards+'</div>';
+  strip.querySelectorAll(".community-card:nth-child(n + "+(servers.length+1)+")").forEach(card=>card.setAttribute("aria-hidden","true"));
  }).catch(()=>{});
 })();
 </script>
