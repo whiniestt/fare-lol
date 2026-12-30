@@ -307,3 +307,14 @@ footer a:hover{color:#fff}
 .vanity-state b{font:500 14px var(--sans)}
 .vanity-state p{margin-top:8px;color:#96969b;font:11px/1.8 var(--mono)}
 @media(min-width:680px){.studio-layout{grid-template-columns:1fr 1fr}.studio-editor,.studio-preview{padding:22px}}
+
+
+/* Homepage community marquee */
+.community-strip{display:block;overflow:hidden;position:relative;width:100%;padding:0 0 8px;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.community-track{display:flex;width:max-content;gap:12px;animation:fare-community-scroll 72s linear infinite;will-change:transform}
+.community-strip:hover .community-track{animation-play-state:paused}
+.community-card{flex:0 0 190px;width:190px;min-width:190px}
+.community-card img,.community-art{height:112px;aspect-ratio:auto;object-fit:cover}
+.community-meta{margin:17px 0 0;justify-content:flex-start}
+@keyframes fare-community-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.community-track{animation:none}}
