@@ -225,9 +225,10 @@
       }
       const makeCard = server => {
         const icon = safeUrl(server.icon);
+        const banner = safeUrl(server.banner || server.icon);
         const name = esc(server.name || "Discord community");
         const members = Number(server.members || 0).toLocaleString();
-        return '<article class="community-card"><div class="community-cover"><img class="cover-backdrop" src="' + icon + '" alt="" loading="lazy"><img class="server-avatar" src="' + icon + '" alt="" loading="lazy"></div><div class="community-card-info"><b>' + name + '</b><small>' + members + ' members</small></div></article>';
+        return '<article class="community-card"><div class="community-cover"><img class="cover-backdrop" src="' + banner + '" alt="" loading="lazy"><img class="server-avatar" src="' + icon + '" alt="" loading="lazy"></div><div class="community-card-info"><b>' + name + '</b><small>' + members + ' members</small></div></article>';
       };
       const cards = servers.map(makeCard).join("");
       track.innerHTML = cards + cards;
