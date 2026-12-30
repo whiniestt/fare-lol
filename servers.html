@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servers · Fare</title>
+<meta name="description" content="Explore the Discord servers currently using Fare.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a href="index.html" aria-label="Home"><img class="logo" src="assets/logo.png" alt="Fare"></a>
+<button class="pill" data-menu-toggle aria-expanded="false">Servers</button>
+<button class="icon-btn" data-menu-toggle aria-label="Open menu">Menu</button>
+<nav class="menu" data-menu>
+<a href="index.html">Home<small>Back to landing</small></a>
+<a href="commands.html">Commands<small>Browse the directory</small></a>
+<a href="servers.html">Servers<small>Explore Fare communities</small></a>
+<a href="status.html">Status<small>Live service health</small></a>
+<a href="guide.html">Getting started<small>Setup and help</small></a>
+<a href="premium.html">Premium<small>Plans and benefits</small></a>
+<a href="support.html">Support<small>Get help with Fare</small></a>
+<a href="faq.html">FAQ<small>Common questions</small></a>
+<a href="dashboard.html">Dashboard<small>Dashboard availability</small></a>
+</nav>
+</header>
+<main class="servers-page">
+<div class="eyebrow"><img src="assets/logo.png" alt="">FARE / SERVER DIRECTORY</div>
+<h1>Communities <span class="dim">using Fare.</span></h1>
+<p class="sub">A live directory of Discord servers where Fare is currently present.</p>
+<div class="server-summary">
+<div><span>Servers tracked</span><strong id="server-total">—</strong></div>
+<div><span>Directory status</span><strong id="server-state">Connecting</strong></div>
+</div>
+<div class="server-controls">
+<input class="field" id="server-search" type="search" placeholder="Search server names" aria-label="Search server names">
+<select class="field" id="server-sort" aria-label="Sort servers"><option value="members">Largest communities</option><option value="name">Name A to Z</option></select>
+</div>
+<p class="server-result" id="server-result">Loading server directory…</p>
+<div class="server-grid" id="server-grid" aria-live="polite"></div>
+<div class="server-pagination"><button class="btn" id="server-prev" disabled>Previous</button><span id="server-page">Page 1</span><button class="btn" id="server-next" disabled>Next</button></div>
+<p class="status-footnote">Server names, icons and member counts are supplied by Fare's live bot API. This directory refreshes automatically.</p>
+</main>
+<footer>
+<span>Fare</span><a href="commands.html">Commands</a><a href="status.html">Status</a><a href="guide.html">Getting started</a><a href="premium.html">Premium</a><a href="support.html">Support</a><a href="faq.html">FAQ</a><span>© 2026</span>
+</footer>
+</div>
+<script src="script.js"></script>
+<script>
+(() => {
+ const API='https://avic-bot-production.up.railway.app/api/servers';
+ const grid=document.getElementById('server-grid'), search=document.getElementById('server-search'), sort=document.getElementById('server-sort');
+ const total=document.getElementById('server-total'), state=document.getElementById('server-state'), result=document.getElementById('server-result');
+ const prev=document.getElementById('server-prev'), next=document.getElementById('server-next'), pageLabel=document.getElementById('server-page');
+ let servers=[], page=1; const perPage=24;
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function visible(){const q=search.value.trim().toLowerCase();return servers.filter(s=>String(s.name||'').toLowerCase().includes(q)).sort((a,b)=>sort.value==='name'?String(a.name).localeCompare(String(b.name)):(b.members||0)-(a.members||0));}
+ function render(){const rows=visible(),pages=Math.max(1,Math.ceil(rows.length/perPage));page=Math.min(page,pages);const slice=rows.slice((page-1)*perPage,page*perPage);
+ total.textContent=servers.length.toLocaleString();result.textContent=rows.length.toLocaleString()+' communities found';pageLabel.textContent='Page '+page+' of '+pages;
+ grid.innerHTML=slice.length?slice.map(s=>'<article class="server-card"><img src="'+esc(s.icon||'assets/logo.png')+'" alt="" loading="lazy" onerror="this.src=\'assets/logo.png\'"><div class="server-card-info"><h2>'+esc(s.name||'Unknown server')+'</h2><p>'+Number(s.members||0).toLocaleString()+' members</p></div></article>').join(''):'<div class="server-empty">No servers match that search.</div>';
+ prev.disabled=page<=1;next.disabled=page>=pages;}
+ async function load(){try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw Error('API '+r.status);const d=await r.json();if(!d.success||!Array.isArray(d.servers))throw Error('Invalid response');servers=d.servers;state.textContent='Live';render();}catch(e){state.textContent='Unavailable';result.textContent='The live server directory could not be reached. It will retry automatically.';grid.innerHTML='';}}
+ search.addEventListener('input',()=>{page=1;render()});sort.addEventListener('change',()=>{page=1;render()});prev.addEventListener('click',()=>{page--;render()});next.addEventListener('click',()=>{page++;render()});load();setInterval(load,60000);
+})();
+</script>
+</body>
+</html>
