@@ -57,17 +57,37 @@ if (list) {
     return `<details class="cmd"><summary><span>${prefix}${c.parent}</span><small>${label}</small></summary><div class="subs">${subs}</div></details>`;
   }
 
+
+  const slashNames = ['gcancel','gcreate','gend','glist','gpause','greroll','gresume','help','list','premium','premiumstatus','react','say','voicemaster'];
+  const modeWrap = document.querySelector('[data-command-mode]');
+  let mode = 'prefix';
   function render() {
     let shown = 0;
+    if (mode === 'slash') {
+      const filtered = slashNames.filter(name => !q || name.includes(q));
+      list.innerHTML = filtered.length
+        ? '<h3 class="cat">Slash commands</h3>' + filtered.map(name => `<div class="cmd"><span class="cmd-name">/${name}</span></div>`).join('')
+        : '<p class="sub">No matching slash commands.</p>';
+      count.textContent = `${filtered.length} slash commands`;
+      return;
+    }
     list.innerHTML = groups.filter(g => cat === 'all' || g.name === cat).map(g => {
       const rows = g.commands
         .filter(c => !q || c.parent.includes(q) || c.subs.some(s => s.includes(q)))
         .map(c => { shown++; return row(c); }).join('');
       return rows ? `<h3 class="cat">${g.name}</h3>${rows}` : '';
-    }).join('');
-    count.textContent = `${shown} commands · prefix ${prefix}`;
+    }).join('') || '<p class="sub">No matching commands.</p>';
+    count.textContent = `${shown} commands · prefix ,`;
   }
-
+  if (modeWrap) modeWrap.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      mode = button.dataset.mode;
+      modeWrap.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === button));
+      select.disabled = mode === 'slash';
+      select.style.opacity = mode === 'slash' ? '.45' : '1';
+      render();
+    });
+  });
   search.addEventListener('input', () => { q = search.value.trim().toLowerCase(); render(); });
   select.addEventListener('change', () => { cat = select.value; render(); });
   render();
