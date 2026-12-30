@@ -1,6 +1,8 @@
 Fare website (static, multi-page)
 
-Pages: index.html, commands.html, guide.html, dashboard.html
+Pages: index.html, commands.html, guide.html, support.html, premium.html, faq.html, dashboard.html
+
+Vercel clean URLs are enabled in vercel.json, so pages are available without the .html suffix (for example /support, /premium and /faq).
 Styles: style.css
 Behavior and command list: script.js (edit the modules list)
 Images: assets/logo.png (icon), assets/banner.png (home banner)
