@@ -32,12 +32,11 @@
   </nav>
 </header>
 <main class="lookup-page">
-  <div class="lookup-symbol">♙</div>
   <h1>User lookup</h1>
-  <p class="lookup-intro">Find a Discord profile by user ID or a username already known to Fare.</p>
+  <p class="lookup-intro">Search a Discord user and view their profile and mutual servers.</p>
   <form class="lookup-form" id="lookup-form">
-    <label class="lookup-input-wrap"><span>⌕</span><input id="lookup-query" type="search" maxlength="64" placeholder="Enter a Discord ID or username" autocomplete="off" required></label>
-    <button class="lookup-submit" id="lookup-submit" type="submit"><span>⌕</span> Search profile</button>
+    <label class="lookup-input-wrap"><input id="lookup-query" type="search" maxlength="64" placeholder="Enter a Discord ID or username" autocomplete="off" required></label>
+    <button class="lookup-submit" id="lookup-submit" type="submit">Search</button>
     <p class="lookup-hint">Discord user IDs work best. Username search only finds profiles already cached by Fare.</p>
   </form>
   <div class="lookup-feedback" id="lookup-feedback" role="status" aria-live="polite"></div>
@@ -74,7 +73,7 @@
   const prettyDate = date => new Intl.DateTimeFormat("en-IN", {day:"numeric",month:"short",year:"numeric"}).format(new Date(date));
   const setLoading = loading => {
     submit.disabled = loading;
-    submit.innerHTML = loading ? '<span class="lookup-spinner"></span> Searching' : '<span>⌕</span> Search profile';
+    submit.textContent = loading ? "Searching…" : "Search";
     form.classList.toggle("is-loading", loading);
   };
 
@@ -95,7 +94,11 @@
       const banner = safeUrl(user.banner || user.avatar);
       const created = user.createdAt ? prettyDate(user.createdAt) : "Unavailable";
       const accountAge = user.createdAt ? age(user.createdAt) : "Unavailable";
-      result.innerHTML = '<div class="lookup-profile"><div class="lookup-profile-banner" style="background-image:linear-gradient(180deg,#08080a22,#08080add),url(&quot;' + banner + '&quot;)"></div><div class="lookup-profile-top"><img class="lookup-avatar" src="' + avatar + '" alt=""><a class="lookup-discord" href="https://discord.com/users/' + esc(user.id) + '" target="_blank" rel="noopener">Open in Discord ↗</a></div><div class="lookup-profile-details"><h2>' + esc(user.displayName || user.username) + '</h2><p class="lookup-handle">@' + esc(user.username) + (user.bot ? ' · BOT' : '') + '</p><div class="lookup-created"><span>ACCOUNT CREATED</span><strong>' + esc(created) + '</strong></div><div class="lookup-id-row"><code>' + esc(user.id) + '</code><button type="button" id="copy-user-id">Copy ID</button></div></div></div><div class="lookup-stats"><article><span>ACCOUNT AGE</span><strong>' + esc(accountAge) + '</strong></article><article><span>ACCOUNT TYPE</span><strong>' + (user.bot ? 'Bot account' : 'Discord user') + '</strong></article></div>';
+      const mutual = Array.isArray(user.mutualServers) ? user.mutualServers : [];
+      const mutualMarkup = mutual.length
+        ? mutual.map(server => '<article class="mutual-server"><img src="' + safeUrl(server.icon) + '" alt=""><div><b>' + esc(server.name) + '</b><small>' + Number(server.members || 0).toLocaleString() + ' members</small></div></article>').join("")
+        : '<p class="mutual-empty">No mutual servers found.</p>';
+      result.innerHTML = '<div class="lookup-profile"><div class="lookup-profile-banner" style="background-image:linear-gradient(180deg,#08080a22,#08080add),url(&quot;' + banner + '&quot;)"></div><div class="lookup-profile-top"><img class="lookup-avatar" src="' + avatar + '" alt=""><a class="lookup-discord" href="https://discord.com/users/' + esc(user.id) + '" target="_blank" rel="noopener">Open profile</a></div><div class="lookup-profile-details"><h2>' + esc(user.displayName || user.username) + '</h2><p class="lookup-handle">@' + esc(user.username) + (user.bot ? ' · BOT' : '') + '</p><div class="lookup-created"><span>ACCOUNT CREATED</span><strong>' + esc(created) + '</strong></div><div class="lookup-id-row"><code>' + esc(user.id) + '</code><button type="button" id="copy-user-id">Copy ID</button></div></div></div><div class="lookup-stats"><article><span>ACCOUNT AGE</span><strong>' + esc(accountAge) + '</strong></article><article><span>ACCOUNT TYPE</span><strong>' + (user.bot ? 'Bot account' : 'Discord user') + '</strong></article></div><section class="mutual-section"><div class="mutual-heading"><h2>Mutual servers</h2><span>' + mutual.length + '</span></div><div class="mutual-list">' + mutualMarkup + '</div></section>';
       result.hidden = false;
       feedback.textContent = "";
       feedback.dataset.state = "";
