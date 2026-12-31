@@ -82,7 +82,7 @@
     const query = input.value.trim();
     if (!query) return;
     result.hidden = true;
-    feedback.textContent = "Searching Fare’s profile cache…";
+    feedback.textContent = "Searching…";
     feedback.dataset.state = "loading";
     setLoading(true);
     try {
@@ -98,7 +98,11 @@
       const mutualMarkup = mutual.length
         ? mutual.map(server => '<article class="mutual-server"><img src="' + safeUrl(server.icon) + '" alt=""><div><b>' + esc(server.name) + '</b><small>' + Number(server.members || 0).toLocaleString() + ' members</small></div></article>').join("")
         : '<p class="mutual-empty">No mutual servers found.</p>';
-      result.innerHTML = '<div class="lookup-profile"><div class="lookup-profile-banner" style="background-image:linear-gradient(180deg,#08080a22,#08080add),url(&quot;' + banner + '&quot;)"></div><div class="lookup-profile-top"><img class="lookup-avatar" src="' + avatar + '" alt=""><a class="lookup-discord" href="https://discord.com/users/' + esc(user.id) + '" target="_blank" rel="noopener">Open profile</a></div><div class="lookup-profile-details"><h2>' + esc(user.displayName || user.username) + '</h2><p class="lookup-handle">@' + esc(user.username) + (user.bot ? ' · BOT' : '') + '</p><div class="lookup-created"><span>ACCOUNT CREATED</span><strong>' + esc(created) + '</strong></div><div class="lookup-id-row"><code>' + esc(user.id) + '</code><button type="button" id="copy-user-id">Copy ID</button></div></div></div><div class="lookup-stats"><article><span>ACCOUNT AGE</span><strong>' + esc(accountAge) + '</strong></article><article><span>ACCOUNT TYPE</span><strong>' + (user.bot ? 'Bot account' : 'Discord user') + '</strong></article></div><section class="mutual-section"><div class="mutual-heading"><h2>Mutual servers</h2><span>' + mutual.length + '</span></div><div class="mutual-list">' + mutualMarkup + '</div></section>';
+      const mutual = Array.isArray(user.mutualServers) ? user.mutualServers : [];
+      const mutualMarkup = mutual.length
+        ? mutual.map(server => '<div class="lookup-mutual-server"><img src="' + safeUrl(server.icon) + '" alt=""><span>' + esc(server.name) + '</span></div>').join("")
+        : '<p class="lookup-empty-mutual">No mutual servers found.</p>';
+      result.innerHTML = '<div class="lookup-profile"><div class="lookup-profile-banner" style="background-image:linear-gradient(180deg,#08080a22,#08080add),url(&quot;' + banner + '&quot;)"></div><div class="lookup-profile-top"><img class="lookup-avatar" src="' + avatar + '" alt=""><a class="lookup-discord" href="https://discord.com/users/' + esc(user.id) + '" target="_blank" rel="noopener">Open profile</a></div><div class="lookup-profile-details"><h2>' + esc(user.displayName || user.username) + '</h2><p class="lookup-handle">@' + esc(user.username) + (user.bot ? ' · BOT' : '') + '</p><div class="lookup-created"><span>ACCOUNT CREATED</span><strong>' + esc(created) + '</strong></div><div class="lookup-id-row"><code>' + esc(user.id) + '</code><button type="button" id="copy-user-id">Copy ID</button></div></div></div><div class="lookup-stats"><article><span>ACCOUNT AGE</span><strong>' + esc(accountAge) + '</strong></article><article><span>ACCOUNT TYPE</span><strong>' + (user.bot ? 'Bot account' : 'Discord user') + '</strong></article></div><section class="lookup-mutual"><div class="lookup-mutual-heading"><h2>Mutual servers</h2><span>' + mutual.length + '</span></div><div class="lookup-mutual-list">' + mutualMarkup + '</div></section>';
       result.hidden = false;
       feedback.textContent = "";
       feedback.dataset.state = "";
